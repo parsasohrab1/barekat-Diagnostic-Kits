@@ -52,7 +52,7 @@ def test_export_and_predict(tmp_path):
   predictor = EdgeOnnxPredictor(onnx_path)
   result, confidence, version, latency = predictor.predict({c: 0.6 for c in cols})
   assert result in ("positive", "negative")
-  assert 0.0 <= confidence <= 1.0
+  assert 0.0 <= confidence <= 1.0 + 1e-6  # float32 probabilities can exceed 1 by rounding
   assert latency < 500
 
 
