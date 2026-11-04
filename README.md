@@ -1,5 +1,7 @@
 # barekat-Diagnostic-Kits
 
+Requirements: [SRS](docs/SRS.md) · [BRS](docs/BRS.md) · [TRL](docs/TRL_ASSESSMENT.md) · Article: [docs/ARTICLE.md](docs/ARTICLE.md)
+
 Goal: develop intelligent software for analyzing raw diagnostic kit data (such as qPCR, sequencing or spectroscopy data) for accurate and rapid disease diagnosis.
 
 ## Infrastructure Architecture
