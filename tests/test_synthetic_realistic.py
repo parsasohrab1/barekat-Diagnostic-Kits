@@ -1,6 +1,6 @@
 """Tests for realistic synthetic data."""
 
-from barekat_diagnostics.data.synthetic import generate_diagnostic_kit_data
+from parsel_diagnostics.data.synthetic import generate_diagnostic_kit_data
 
 
 def test_realistic_data_has_lab_and_lot():

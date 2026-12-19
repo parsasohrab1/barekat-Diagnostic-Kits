@@ -1,0 +1,46 @@
+{
+  "assessment_date": "2026-12-16",
+  "scope": "exploratory_reconstruction_only",
+  "source_archive": "data/real/dataverse_files.zip",
+  "source_archive_sha256": "75ceeb0c9eee552f2e823a75a2644d22ee7fdd8de6b83e383875594f0e2c4b27",
+  "raw_curve_count": 2563,
+  "raw_curve_cycles": 50,
+  "standard_reference_count": 480,
+  "unmapped_standard_count": 0,
+  "algorithm": {
+    "smoothing": "centered 5-point moving average",
+    "ratio": "signal[n] / signal[n-1] - 1",
+    "interpolation": "cubic spline at 0.01-cycle resolution",
+    "mr": "maximum interpolated ratio",
+    "fcn": "cycle coordinate at maximum ratio",
+    "fcna": "fcn - log2(mr)",
+    "response_shift": 0.0,
+    "baseline_slope_correction": "not applied",
+    "cq": "not reconstructed"
+  },
+  "channels": {
+    "HIV": {
+      "n": 480,
+      "mr_mae": 0.0005662430723161834,
+      "mr_median_absolute_error": 0.00048669461325695496,
+      "mr_p95_absolute_error": 0.0013952145953096157,
+      "mr_pearson_r": 0.9992683111851718,
+      "fcna_mae_cycles": 3.13441363862986,
+      "fcna_median_absolute_error_cycles": 3.1078104279302217,
+      "fcna_p95_absolute_error_cycles": 3.4372242092890506,
+      "fcna_pearson_r": 0.9990237981791261
+    },
+    "IC": {
+      "n": 480,
+      "mr_mae": 0.001217912689075509,
+      "mr_median_absolute_error": 0.0009261197726784937,
+      "mr_p95_absolute_error": 0.0032201865683807117,
+      "mr_pearson_r": 0.9933072161843507,
+      "fcna_mae_cycles": 2.8029461741410797,
+      "fcna_median_absolute_error_cycles": 2.764293840953922,
+      "fcna_p95_absolute_error_cycles": 3.185989003431967,
+      "fcna_pearson_r": 0.9662746662682953
+    }
+  },
+  "decision": "Do not connect this candidate extractor to inference. MR agreement is close, but FCNA has a material systematic cycle discrepancy and Cq is not reconstructed."
+}

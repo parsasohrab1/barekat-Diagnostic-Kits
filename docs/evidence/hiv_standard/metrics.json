@@ -1,0 +1,26 @@
+{
+  "task": "research-only regression of log10(conc_given) for standard dilution samples",
+  "generated_at": "2026-12-14T09:10:23.442564+00:00",
+  "n_total": 480,
+  "n_train": 382,
+  "n_test": 98,
+  "n_runs_total": 122,
+  "n_train_runs": 97,
+  "n_test_runs": 25,
+  "run_overlap": 0,
+  "features": ["cq_HIV", "mr_HIV", "fcna_HIV", "cq_IC", "mr_IC", "fcna_IC"],
+  "target": "log10(conc_given)",
+  "group_column": "run",
+  "split": "GroupShuffleSplit(test_size=0.20, random_state=42)",
+  "estimator": "ExtraTreesRegressor(n_estimators=500, min_samples_leaf=2, max_features=0.9)",
+  "MAE_log10": 0.0024815111759047804,
+  "RMSE_log10": 0.008093141817558866,
+  "R2_log10": 0.9999466905201037,
+  "prediction_coverage_pct": 100.0,
+  "limitations": [
+    "Only standard dilution samples; not patient viral-load prediction.",
+    "Single group holdout split; no independent laboratory/device validation.",
+    "No EQA test performed.",
+    "Not clinically validated; not for diagnosis or patient reporting."
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "algorithm": "Approximate RBF-SVM",
+  "primary_grouped_holdout": {
+    "n_total": 56539,
+    "n_train": 44987,
+    "n_holdout": 11552,
+    "train_cards": 74,
+    "holdout_cards": 19,
+    "card_overlap": 0,
+    "accuracy": 0.995325484764543,
+    "balanced_accuracy": 0.9887920598212121,
+    "precision": 0.991869918699187,
+    "sensitivity": 0.9791332263242376,
+    "specificity": 0.9984508933181865,
+    "f1": 0.9854604200323102,
+    "roc_auc": 0.9984793502449257,
+    "pr_auc": 0.996730799835775,
+    "tn": 9668,
+    "fp": 15,
+    "fn": 39,
+    "tp": 1830
+  },
+  "ct_regression_on_true_positive_holdout": {
+    "n_train_positive": 6323,
+    "n_holdout_positive": 1869,
+    "mae": 0.9277396883994165,
+    "rmse": 1.5567249432580128,
+    "r2": 0.902758652138632,
+    "within_1_cycle": 0.7244515783841626,
+    "within_2_cycles": 0.9026217228464419
+  },
+  "configuration": {
+    "kernel_approximation": "RBFSampler random Fourier features",
+    "n_components": 1024,
+    "gamma": 0.025,
+    "random_state": 42,
+    "classifier": "LinearSVC(C=1.0,class_weight=balanced,max_iter=6000)",
+    "regressor": "LinearSVR(C=1.0,epsilon=0.1,max_iter=12000)",
+    "scaling": "StandardScaler"
+  },
+  "limitations": [
+    "Approximate RBF kernel, not exact kernel SVC.",
+    "Decision scores are not calibrated probabilities.",
+    "Secondary Niger dataset not evaluated in this run.",
+    "Research-only; not clinically validated."
+  ],
+  "software": {
+    "python": "3.13.5",
+    "scikit_learn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}

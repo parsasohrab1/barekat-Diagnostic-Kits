@@ -1,0 +1,93 @@
+{
+  "zip_validation": [
+    {
+      "archive": "qPCR-amp-call-v1.0.0.zip",
+      "sha256": "7c11b0d4fbb963467b2f7a1f77afd2db43771dba498b1b42bbf99102b570b403",
+      "members": 30,
+      "duplicate_names": 0,
+      "crc_test": "PASS",
+      "unsafe_paths": [],
+      "encrypted_members": [],
+      "symlink_members": [],
+      "total_uncompressed_bytes": 149866388
+    },
+    {
+      "archive": "dataverse_files.zip",
+      "sha256": "75ceeb0c9eee552f2e823a75a2644d22ee7fdd8de6b83e383875594f0e2c4b27",
+      "members": 3,
+      "duplicate_names": 0,
+      "crc_test": "PASS",
+      "unsafe_paths": [],
+      "encrypted_members": [],
+      "symlink_members": [],
+      "total_uncompressed_bytes": 5944866
+    }
+  ],
+  "curve_conversion": {
+    "raw_rows": 8000,
+    "raw_columns": 387,
+    "cards": 100,
+    "dyes": [
+      "fam",
+      "vic"
+    ],
+    "cycles_per_card_dye": 40,
+    "raw_well_signals": 384,
+    "reconstructed_curves": 76800,
+    "labels_rows": 56539,
+    "joined_rows": 56539,
+    "unmatched_label_rows": 0,
+    "feature_columns": 40,
+    "feature_columns_exact": [
+      "Cyc1",
+      "Cyc2",
+      "Cyc3",
+      "Cyc4",
+      "Cyc5",
+      "Cyc6",
+      "Cyc7",
+      "Cyc8",
+      "Cyc9",
+      "Cyc10",
+      "Cyc11",
+      "Cyc12",
+      "Cyc13",
+      "Cyc14",
+      "Cyc15",
+      "Cyc16",
+      "Cyc17",
+      "Cyc18",
+      "Cyc19",
+      "Cyc20",
+      "Cyc21",
+      "Cyc22",
+      "Cyc23",
+      "Cyc24",
+      "Cyc25",
+      "Cyc26",
+      "Cyc27",
+      "Cyc28",
+      "Cyc29",
+      "Cyc30",
+      "Cyc31",
+      "Cyc32",
+      "Cyc33",
+      "Cyc34",
+      "Cyc35",
+      "Cyc36",
+      "Cyc37",
+      "Cyc38",
+      "Cyc39",
+      "Cyc40"
+    ],
+    "nonfinite_feature_values": 0,
+    "normalization": "curve - per-curve minimum + 1.0",
+    "feature_matrix_shape": [
+      56539,
+      40
+    ],
+    "raw_training_sha256": "beba58ebd9c8dc4e8f2d8cc762ce7ce440d60cff329eba0aaecd37c3642b738c",
+    "labels_sha256": "d7e55d5d91b6569606c4c5ab8bce84387f498dcb3e70b876b8a67c1cbd4d6cda"
+  },
+  "scope": "Public TAC dataset structural and feature-conversion verification only; not instrument or relevant-lab validation."
+}

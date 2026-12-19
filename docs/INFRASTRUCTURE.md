@@ -28,7 +28,7 @@ pip install -e ".[dev]"
 alembic upgrade head
 python scripts/generate_data.py --samples 800
 python scripts/train_model.py
-uvicorn barekat_diagnostics.api.main:app --reload
+uvicorn parsel_diagnostics.api.main:app --reload
 ```
 
 - API Docs: http://localhost:8000/docs
@@ -59,8 +59,15 @@ uvicorn barekat_diagnostics.api.main:app --reload
 | GET | `/api/v1/diagnosis/jobs/{job_id}` | Job status, progress and result |
 | POST | `/api/v1/diagnosis/sync` | Receive a report from an offline device |
 | POST | `/api/v1/diagnosis/batch` | Batch processing of samples |
+| POST | `/api/v1/research-models/qpcr-curve` | Research-only qPCR amplification-curve inference; CSV source archived and audited |
+| POST | `/api/v1/research-models/hiv-dilution` | Research-only HIV standard-dilution inference; CSV source archived and audited |
 | GET | `/api/v1/diagnosis/reports/{sample_id}/{report_id}/pdf` | Download the report PDF |
 
+### Model artifact and research inference controls
+
+The general /api/v1/diagnosis/analyze workflow requires a registered model artifact in non-development environments. The registry entry must include an accepted production/locked state (or validated state for a routed challenger), a validation-protocol identifier and a matching file checksum. Missing or invalid model artifacts return HTTP 503; /health/ready also marks diagnostic_model unavailable and returns HTTP 503. Development readiness marks this component not_required. Rule-based fallback is development-only. The public qPCR-amp-call truth label denotes amplification status and is not used as a disease reference label.
+
+The two /api/v1/research-models/* endpoints are separate research-only workflows. They require ML_MANAGE, enforce upload limits, archive exact CSV bytes under content-addressed MinIO keys and record the URI, SHA-256, model checksum and preprocessing version in the audit trail. If source archival is unavailable, they return HTTP 503 rather than returning an unarchived result.
 ### Edge / Offline-First
 
 | Method | Endpoint | Description |
@@ -111,7 +118,7 @@ Raw Sensor Data → Preprocessing → Feature Extraction → QC → ML Classific
 ```
 ├── docker-compose.yml       # infrastructure services
 ├── Dockerfile               # API/Worker image
-├── src/barekat_diagnostics/ # main code
+├── src/parsel_diagnostics/ # main code
 │   ├── api/                 # FastAPI endpoints
 │   ├── core/                # settings and database
 │   ├── data/                # synthetic data generation
@@ -174,3 +181,8 @@ python scripts/offline_cli.py sync --api http://localhost:8000/api/v1
 | `QC_MIN_QUALITY_SCORE` | 0.5 | Minimum quality score |
 | `QC_MIN_SIGNAL_TO_NOISE` | 1.2 | Minimum signal-to-noise ratio |
 | `QC_MIN_AMPLIFICATION_EFFICIENCY` | 0.8 | Minimum amplification efficiency |
+
+
+### Research-only readiness
+
+The separate GET /api/v1/health/research-ready endpoint reports database, qPCR research-model and HIV standard-dilution research-model readiness. It loads each checksum-pinned research artifact independently and returns HTTP 503 if any required component is unavailable. Its scope is explicitly research_only; it does not make the main diagnosis endpoint ready and does not replace /api/v1/health/ready. Object-storage archival is still enforced on each research inference request: if exact-source archival fails, the endpoint returns HTTP 503 without returning a result.

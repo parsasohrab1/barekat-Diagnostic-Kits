@@ -9,31 +9,30 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from barekat_diagnostics.core.database import Base
-from barekat_diagnostics.core.rbac import Permission, has_permission, is_valid_role, normalize_role
-from barekat_diagnostics.ml.registry import ModelRegistry, RegistryError
-from barekat_diagnostics.schemas import (
+from parsel_diagnostics.core.database import Base
+from parsel_diagnostics.core.rbac import Permission, has_permission, is_valid_role, normalize_role
+from parsel_diagnostics.ml.registry import ModelRegistry, RegistryError
+from parsel_diagnostics.schemas import (
   ChangeRequestCreate,
-  ChangeRequestDecision,
   ClinicalValidationCreate,
   ClinicalValidationSignRequest,
   LabOrderCreate,
   LisExportRequest,
 )
-from barekat_diagnostics.services.change_control_service import ChangeControlService
-from barekat_diagnostics.services.drift_service import DriftMonitorService
-from barekat_diagnostics.services.lis_service import LisService, build_hl7_oru_r01
-from barekat_diagnostics.services.validation_service import ClinicalValidationService
+from parsel_diagnostics.services.change_control_service import ChangeControlService
+from parsel_diagnostics.services.drift_service import DriftMonitorService
+from parsel_diagnostics.services.lis_service import LisService, build_hl7_oru_r01
+from parsel_diagnostics.services.validation_service import ClinicalValidationService
 
 
 @pytest.fixture()
 def db_session():
   engine = create_engine("sqlite:///:memory:")
-  import barekat_diagnostics.models.audit  # noqa: F401
-  import barekat_diagnostics.models.lis  # noqa: F401
-  import barekat_diagnostics.models.quality  # noqa: F401
-  import barekat_diagnostics.models.sample  # noqa: F401
-  import barekat_diagnostics.models.user  # noqa: F401
+  import parsel_diagnostics.models.audit  # noqa: F401
+  import parsel_diagnostics.models.lis  # noqa: F401
+  import parsel_diagnostics.models.quality  # noqa: F401
+  import parsel_diagnostics.models.sample  # noqa: F401
+  import parsel_diagnostics.models.user  # noqa: F401
 
   Base.metadata.create_all(engine)
   Session = sessionmaker(bind=engine)
@@ -46,7 +45,7 @@ def db_session():
 
 @pytest.fixture()
 def registry_path(tmp_path: Path) -> Path:
-  from barekat_diagnostics.ml.registry import ModelVersionInfo
+  from parsel_diagnostics.ml.registry import ModelVersionInfo
 
   path = tmp_path / "registry.json"
   reg = ModelRegistry(production_version="v1", production_locked=False)
@@ -102,7 +101,13 @@ def test_strict_versioning_and_prod_lock(registry_path: Path):
     reg.promote("v3")
 
   reg.unlock_production(change_request_id="CR-1")
-  reg.promote("v3", change_request_id="CR-1", force=False)
+  reg.mark_validated("v3", "VAL-REGISTRY-STRICT-1")
+  reg.promote(
+    "v3",
+    change_request_id="CR-1",
+    validation_protocol_id="VAL-REGISTRY-STRICT-1",
+    force=False,
+  )
   assert reg.production_version == "v3"
   reg.lock_production()
   assert reg.versions["v3"].locked is True
@@ -126,7 +131,7 @@ def test_hl7_oru_message():
 
 
 def test_lis_export_roundtrip(db_session):
-  from barekat_diagnostics.models.sample import Diagnosis
+  from parsel_diagnostics.models.sample import Diagnosis
 
   db_session.add(
     Diagnosis(
@@ -164,9 +169,7 @@ def test_lis_export_roundtrip(db_session):
   assert resource["resourceType"] == "DiagnosticReport"
 
 
-def test_validation_protocol_run_and_sign(db_session):
-  path = Path("data/pilot/pilot_qpcr.csv")
-  assert path.exists()
+def test_validation_protocol_blocks_resubstitution_and_prevents_signing(db_session):
   service = ClinicalValidationService(db_session)
   row = service.create(
     ClinicalValidationCreate(
@@ -174,7 +177,7 @@ def test_validation_protocol_run_and_sign(db_session):
       build_series="BUILD-2026-01",
       lot_number="LOT-PILOT-A",
       batch_id="BATCH-P1",
-      data_path=str(path),
+      data_path="data/pilot/pilot_qpcr.csv",
       min_sensitivity=0.5,
       min_specificity=0.5,
       min_roc_auc=0.5,
@@ -184,16 +187,18 @@ def test_validation_protocol_run_and_sign(db_session):
     actor_role="admin",
   )
   ran = service.run(row.protocol_id, actor_email="admin@lab.local", actor_role="admin")
-  assert ran.passed is True
-  assert ran.status == "passed"
-  signed = service.sign(
-    row.protocol_id,
-    ClinicalValidationSignRequest(note="accepted"),
-    actor_id="u1",
-    actor_email="sup@lab.local",
-    actor_role="supervisor",
-  )
-  assert signed.status == "signed"
+  assert ran.passed is False
+  assert ran.status == "blocked"
+  assert "same dataset" in ran.failure_reason
+
+  with pytest.raises(Exception, match="Only independently validated"):
+    service.sign(
+      row.protocol_id,
+      ClinicalValidationSignRequest(note="attempted sign"),
+      actor_id="u1",
+      actor_email="sup@lab.local",
+      actor_role="supervisor",
+    )
 
 
 def test_change_control_requires_signed_protocol_for_high_risk(db_session):
@@ -210,7 +215,7 @@ def test_change_control_requires_signed_protocol_for_high_risk(db_session):
 
 
 def test_drift_check_creates_quality_alert(db_session):
-  from barekat_diagnostics.models.sample import Sample
+  from parsel_diagnostics.models.sample import Sample
 
   # baseline with high quality
   for i in range(10):

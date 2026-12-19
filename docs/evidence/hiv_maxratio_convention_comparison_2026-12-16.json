@@ -1,0 +1,66 @@
+{
+  "assessment_date": "2026-12-16",
+  "scope": "exploratory_public_data_convention_comparison",
+  "n_standard_runs": 480,
+  "conventions": {
+    "log2_unrounded": "FCN - log2(MR), no rounding",
+    "log2_rounded": "FCN rounded to 2 decimals; MR rounded to 3; log2",
+    "natural_log_rounded": "FCN rounded to 2 decimals; MR rounded to 3; natural log",
+    "natural_log_unrounded": "FCN - natural log(MR), no rounding"
+  },
+  "channels": {
+    "HIV": {
+      "log2_unrounded": {
+        "mae_cycles": 3.1344,
+        "median_absolute_error_cycles": 3.1078,
+        "p95_absolute_error_cycles": 3.4372,
+        "bias_cycles": -3.1344
+      },
+      "log2_rounded": {
+        "mae_cycles": 3.1345,
+        "median_absolute_error_cycles": 3.1067,
+        "p95_absolute_error_cycles": 3.4383,
+        "bias_cycles": -3.1345
+      },
+      "natural_log_rounded": {
+        "mae_cycles": 3.9779,
+        "median_absolute_error_cycles": 3.9497,
+        "p95_absolute_error_cycles": 4.361,
+        "bias_cycles": -3.9779
+      },
+      "natural_log_unrounded": {
+        "mae_cycles": 3.9778,
+        "median_absolute_error_cycles": 3.9499,
+        "p95_absolute_error_cycles": 4.3608,
+        "bias_cycles": -3.9778
+      }
+    },
+    "IC": {
+      "log2_unrounded": {
+        "mae_cycles": 2.8029,
+        "median_absolute_error_cycles": 2.7643,
+        "p95_absolute_error_cycles": 3.186,
+        "bias_cycles": -2.8029
+      },
+      "log2_rounded": {
+        "mae_cycles": 2.803,
+        "median_absolute_error_cycles": 2.765,
+        "p95_absolute_error_cycles": 3.1852,
+        "bias_cycles": -2.803
+      },
+      "natural_log_rounded": {
+        "mae_cycles": 3.5275,
+        "median_absolute_error_cycles": 3.4834,
+        "p95_absolute_error_cycles": 3.9271,
+        "bias_cycles": -3.5275
+      },
+      "natural_log_unrounded": {
+        "mae_cycles": 3.5275,
+        "median_absolute_error_cycles": 3.483,
+        "p95_absolute_error_cycles": 3.9246,
+        "bias_cycles": -3.5275
+      }
+    }
+  },
+  "decision": "No convention is approved. Natural-log convention worsens agreement; no candidate is connected to inference."
+}

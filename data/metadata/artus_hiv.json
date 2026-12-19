@@ -1,0 +1,47 @@
+{
+  "dataset": "artusHIV_amplificationData",
+  "doi": "10.7910/DVN/0QQNPF",
+  "dataverse_version": "2.0",
+  "published": "2020-08-12",
+  "latest_release": "2021-08-26",
+  "depositor": "Luigi Marongiu",
+  "assay": "QIAGEN artus HIV-1 qPCR",
+  "description": {
+    "runs": 126,
+    "reactions_reported": 2563,
+    "channels": [
+      "HIV target",
+      "external control"
+    ]
+  },
+  "files": {
+    "amplificationDataRaw.tab": {
+      "observations": 128150,
+      "variables": 1,
+      "display_size": "5.4 MB",
+      "kind": "raw amplification data"
+    },
+    "dictionary.tab": {
+      "observations": 18,
+      "variables": 3,
+      "display_size": "1.1 KB",
+      "kind": "field dictionary"
+    },
+    "viralLoads.tab": {
+      "observations": 2544,
+      "variables": 1,
+      "display_size": "261.6 KB",
+      "kind": "derived viral-load data"
+    }
+  },
+  "license": "CC0-1.0",
+  "access": "Public; dataset and files marked unrestricted in Dataverse metadata.",
+  "related_article_doi": "10.12688/f1000research.25738.1",
+  "count_discrepancy": "Dataset description reports 2,563 reactions; article abstract and viralLoads tabular metadata report 2,544. Reconcile from downloaded file contents.",
+  "intended_use": [
+    "raw curve analysis",
+    "QC pattern analysis",
+    "comparison of viral-load estimation methods"
+  ],
+  "limitation": "Derived viral-load outputs are not independent clinical ground truth unless the reference method and provenance are established."
+}

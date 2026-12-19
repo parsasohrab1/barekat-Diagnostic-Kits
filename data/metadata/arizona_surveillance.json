@@ -1,0 +1,29 @@
+{
+  "dataset": "Arizona SARS-CoV-2 Surveillance",
+  "doi": "10.5061/dryad.z08kprrsh",
+  "dryad_url": "https://datadryad.org/dataset/doi:10.5061/dryad.z08kprrsh",
+  "related_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12564657/",
+  "file": "Surveillance_data_v2.csv",
+  "bytes_approx": 291970000,
+  "tests_approx": 1400000,
+  "positive_results_reported": 94330,
+  "period": "2020-04 through 2023-12",
+  "assay_kits": [
+    "TaqPath COVID-19 Combo Kit 1.0",
+    "TaqPath COVID-19 Fast PCR Combo Kit 2.0"
+  ],
+  "ct_fields": [
+    "N gene",
+    "ORF1ab",
+    "S gene",
+    "MS2",
+    "ORF1a",
+    "ORF1b",
+    "RNase P"
+  ],
+  "raw_amplification_curves": false,
+  "license_status": "Not established from the reviewed public landing page; contact authors for additional information.",
+  "governance": "Contains pseudonymous sample/participant IDs and demographic fields.",
+  "decision": "Do not download, mirror, or commit row-level data until reuse terms and governance requirements are confirmed.",
+  "intended_use_if_cleared": "Ct/QC validation only; not raw-curve model training."
+}

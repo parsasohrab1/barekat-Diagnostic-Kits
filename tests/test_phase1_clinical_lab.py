@@ -9,14 +9,14 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from barekat_diagnostics.core.database import Base
-from barekat_diagnostics.importers.qpcr_csv import parse_qpcr_csv, wells_summary
-from barekat_diagnostics.importers.qpcr_rdml import parse_qpcr_rdml
-from barekat_diagnostics.ml.evaluation import evaluate_model
-from barekat_diagnostics.ml.features import build_model, prepare_features
-from barekat_diagnostics.schemas import AssayBatchCreate, BatchControlUpdate, ReportApprovalRequest
-from barekat_diagnostics.services.audit_trail import AuditTrailService
-from barekat_diagnostics.services.batch_service import BatchService, BatchValidationError
+from parsel_diagnostics.core.database import Base
+from parsel_diagnostics.importers.qpcr_csv import parse_qpcr_csv, wells_summary
+from parsel_diagnostics.importers.qpcr_rdml import parse_qpcr_rdml
+from parsel_diagnostics.ml.evaluation import evaluate_model
+from parsel_diagnostics.ml.features import build_model, prepare_features
+from parsel_diagnostics.schemas import AssayBatchCreate, BatchControlUpdate, ReportApprovalRequest
+from parsel_diagnostics.services.audit_trail import AuditTrailService
+from parsel_diagnostics.services.batch_service import BatchService, BatchValidationError
 
 
 CSV_FIXTURE = """Sample Name,Well,Ct,Target,Sample Type
@@ -56,9 +56,9 @@ RDML_FIXTURE = """<?xml version="1.0" encoding="UTF-8"?>
 def db_session():
   engine = create_engine("sqlite:///:memory:")
   # import models so metadata is populated
-  from barekat_diagnostics.models import audit as _audit  # noqa: F401
-  from barekat_diagnostics.models import sample as _sample  # noqa: F401
-  from barekat_diagnostics.models import user as _user  # noqa: F401
+  from parsel_diagnostics.models import audit as _audit  # noqa: F401
+  from parsel_diagnostics.models import sample as _sample  # noqa: F401
+  from parsel_diagnostics.models import user as _user  # noqa: F401
 
   Base.metadata.create_all(engine)
   Session = sessionmaker(bind=engine)
@@ -83,7 +83,6 @@ def test_parse_qpcr_csv():
 def test_parse_qpcr_rdml():
   wells = parse_qpcr_rdml(RDML_FIXTURE)
   assert len(wells) == 3
-  roles = {w.sample.sample_id: w.role for w in wells}
   # roles assigned via sample meta / id heuristics
   assert any(w.role == "positive_control" for w in wells)
   assert any(w.role == "negative_control" for w in wells)
@@ -149,7 +148,7 @@ def test_audit_chain_and_approval_log(db_session):
   assert e2.prev_hash == e1.entry_hash
   assert audit.verify_chain()["valid"] is True
 
-  from barekat_diagnostics.models.sample import Diagnosis
+  from parsel_diagnostics.models.sample import Diagnosis
 
   diag = Diagnosis(
     sample_id="S1",
@@ -162,7 +161,7 @@ def test_audit_chain_and_approval_log(db_session):
   db_session.add(diag)
   db_session.commit()
 
-  from barekat_diagnostics.services.diagnosis_service import DiagnosisService
+  from parsel_diagnostics.services.diagnosis_service import DiagnosisService
 
   # Avoid MinIO/PDF side effects: only approve path
   svc = DiagnosisService.__new__(DiagnosisService)

@@ -5,8 +5,8 @@ import argparse
 import sys
 from pathlib import Path
 
-from barekat_diagnostics.core.config import get_settings
-from barekat_diagnostics.ml.onnx_export import benchmark_onnx, export_sklearn_to_onnx
+from parsel_diagnostics.core.config import get_settings
+from parsel_diagnostics.ml.onnx_export import benchmark_onnx, export_sklearn_to_onnx
 
 
 def main() -> None:

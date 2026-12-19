@@ -7,7 +7,7 @@
     "pandas": "2.2.3",
     "runtime_seconds": 93.6
   },
-  "data_provenance": "SIMULATED (barekat_diagnostics.data.curves). No patient or instrument data.",
+  "data_provenance": "SIMULATED (parsel_diagnostics.data.curves). No patient or instrument data.",
   "criteria": {
     "A1_ct_bias_max": 0.3,
     "A1_ct_sd_max": 0.8,

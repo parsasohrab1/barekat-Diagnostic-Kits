@@ -1,0 +1,16 @@
+{
+  "archive": "qPCR-amp-call-v1.0.0.zip",
+  "archive_sha256": "7c11b0d4fbb963467b2f7a1f77afd2db43771dba498b1b42bbf99102b570b403",
+  "source_files": {
+    "raw_training.csv": "beba58ebd9c8dc4e8f2d8cc762ce7ce440d60cff329eba0aaecd37c3642b738c",
+    "qpcr_training_data.csv": "d7e55d5d91b6569606c4c5ab8bce84387f498dcb3e70b876b8a67c1cbd4d6cda",
+    "niger_final.csv": "fb89a8b178c3b4ef24e94145ee4368e6acf615474053169447701ca60483a7e6",
+    "dye_target_corrected.csv": "fdd21f364545af7be448e49fec060fdb8e1b8e1c60240eb6c942d70b9e459dc5"
+  },
+  "split": "GroupShuffleSplit(test_size=0.20, random_state=42), grouped by card",
+  "normalization": "curve - min(curve) + 1",
+  "features": "Cyc1 through Cyc40",
+  "classifier": "XGBClassifier; truth target",
+  "regressor": "XGBRegressor; ct target for truth==1",
+  "limitation": "Research only; niger provenance independence not established; EQA raw curves absent; no clinical validation."
+}

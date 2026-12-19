@@ -1,6 +1,6 @@
 """Test synthetic data generation."""
 
-from barekat_diagnostics.data.synthetic import generate_diagnostic_kit_data
+from parsel_diagnostics.data.synthetic import generate_diagnostic_kit_data
 
 
 def test_generate_synthetic_data():

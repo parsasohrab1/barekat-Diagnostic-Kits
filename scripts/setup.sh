@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "==> Setting up barekat-Diagnostic-Kits..."
+echo "==> Setting up Parsel-Diagnostic-Kits..."
 
 if [ ! -f .env ]; then
   cp .env.example .env
@@ -16,7 +16,7 @@ docker compose up -d postgres redis minio
 
 echo "==> Waiting for PostgreSQL..."
 for i in $(seq 1 30); do
-  if docker compose exec -T postgres pg_isready -U barekat -d barekat_diagnostics > /dev/null 2>&1; then
+  if docker compose exec -T postgres pg_isready -U parsel -d parsel_diagnostics > /dev/null 2>&1; then
     break
   fi
   sleep 2

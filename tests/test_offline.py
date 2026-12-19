@@ -3,9 +3,9 @@
 import pytest
 from pathlib import Path
 
-from barekat_diagnostics.edge.offline_store import OfflineStore
-from barekat_diagnostics.edge.offline_service import OfflineDiagnosisService
-from barekat_diagnostics.schemas import SampleInput
+from parsel_diagnostics.edge.offline_store import OfflineStore
+from parsel_diagnostics.edge.offline_service import OfflineDiagnosisService
+from parsel_diagnostics.schemas import SampleInput
 
 
 @pytest.fixture

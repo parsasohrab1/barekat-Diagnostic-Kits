@@ -5,24 +5,24 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from barekat_diagnostics.core.config import get_settings
-from barekat_diagnostics.core.database import Base
-from barekat_diagnostics.models.audit import AuditLog  # noqa: F401
-from barekat_diagnostics.models.fleet import (  # noqa: F401
+from parsel_diagnostics.core.config import get_settings
+from parsel_diagnostics.core.database import Base
+from parsel_diagnostics.models.audit import AuditLog  # noqa: F401
+from parsel_diagnostics.models.fleet import (  # noqa: F401
   Center,
   EdgeDevice,
   FleetModelRelease,
   SyncConflictLog,
   Tenant,
 )
-from barekat_diagnostics.models.lis import FhirExport, LabOrder  # noqa: F401
-from barekat_diagnostics.models.quality import (  # noqa: F401
+from parsel_diagnostics.models.lis import FhirExport, LabOrder  # noqa: F401
+from parsel_diagnostics.models.quality import (  # noqa: F401
   ChangeRequest,
   ClinicalValidationProtocol,
   DriftAlert,
   ModelBaseline,
 )
-from barekat_diagnostics.models.sample import (  # noqa: F401
+from parsel_diagnostics.models.sample import (  # noqa: F401
   AssayBatch,
   BatchJob,
   Diagnosis,
@@ -30,7 +30,7 @@ from barekat_diagnostics.models.sample import (  # noqa: F401
   KitCalibration,
   Sample,
 )
-from barekat_diagnostics.models.user import User  # noqa: F401
+from parsel_diagnostics.models.user import User  # noqa: F401
 
 config = context.config
 if config.config_file_name is not None:

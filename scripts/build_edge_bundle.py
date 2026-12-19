@@ -6,7 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from barekat_diagnostics.edge.bundle import BundleError, build_locked_edge_bundle
+from parsel_diagnostics.edge.bundle import BundleError, build_locked_edge_bundle
 
 
 def main() -> None:
@@ -16,7 +16,7 @@ def main() -> None:
   parser.add_argument("--enforce-sla", action="store_true", help="Fail if p95 > SLA")
   args = parser.parse_args()
 
-  from barekat_diagnostics.core.config import get_settings
+  from parsel_diagnostics.core.config import get_settings
 
   settings = get_settings()
   if args.enforce_sla:

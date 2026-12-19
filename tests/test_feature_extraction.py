@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from barekat_diagnostics.pipeline.feature_extraction import estimate_ct, extract_curve_features
+from parsel_diagnostics.pipeline.feature_extraction import estimate_ct, extract_curve_features
 
 
 def test_estimate_ct_positive_curve():

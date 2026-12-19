@@ -2,9 +2,9 @@
 
 from unittest.mock import MagicMock, patch
 
-from barekat_diagnostics.models.sample import DiagnosisJob
-from barekat_diagnostics.schemas import SampleInput
-from barekat_diagnostics.services.diagnosis_service import DiagnosisService
+from parsel_diagnostics.models.sample import DiagnosisJob
+from parsel_diagnostics.schemas import SampleInput
+from parsel_diagnostics.services.diagnosis_service import DiagnosisService
 
 
 class MockSession:
@@ -63,7 +63,7 @@ def test_submit_async_creates_job():
   mock_task = MagicMock()
   mock_task.id = "celery-task-123"
 
-  with patch("barekat_diagnostics.tasks.pipeline_tasks.analyze_diagnosis_task") as mock_celery:
+  with patch("parsel_diagnostics.tasks.pipeline_tasks.analyze_diagnosis_task") as mock_celery:
     mock_celery.delay.return_value = mock_task
     sample = SampleInput(sample_id="ASYNC-001", kit_type="qpcr", ct_value=22.0)
     result = service.submit_async(sample)

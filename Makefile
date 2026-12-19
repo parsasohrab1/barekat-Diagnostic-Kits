@@ -1,4 +1,4 @@
-.PHONY: setup infra generate-data train api worker test lint
+.PHONY: setup infra generate-data train api worker test lint handoff-package
 
 setup:
 	pip install -e ".[dev]"
@@ -19,10 +19,10 @@ export-onnx:
 	python scripts/export_onnx.py
 
 api:
-	uvicorn barekat_diagnostics.api.main:app --reload --host 0.0.0.0 --port 8000
+	uvicorn parsel_diagnostics.api.main:app --reload --host 0.0.0.0 --port 8000
 
 worker:
-	celery -A barekat_diagnostics.tasks.celery_app worker --loglevel=info
+	celery -A parsel_diagnostics.tasks.celery_app worker --loglevel=info
 
 migrate:
 	alembic upgrade head
@@ -32,3 +32,6 @@ test:
 
 lint:
 	ruff check src tests scripts
+
+handoff-package:
+	python scripts/build_lab_handoff_package.py

@@ -5,9 +5,9 @@ import argparse
 import json
 import sys
 
-from barekat_diagnostics.edge.offline_service import OfflineDiagnosisService
-from barekat_diagnostics.edge.sync import OfflineSyncService
-from barekat_diagnostics.schemas import SampleInput
+from parsel_diagnostics.edge.offline_service import OfflineDiagnosisService
+from parsel_diagnostics.edge.sync import OfflineSyncService
+from parsel_diagnostics.schemas import SampleInput
 
 
 def main() -> None:

@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from barekat_diagnostics.ml.evaluation import evaluate_model
-from barekat_diagnostics.ml.features import build_model, prepare_features
+from parsel_diagnostics.ml.evaluation import evaluate_model
+from parsel_diagnostics.ml.features import build_model, prepare_features
 
 
 def main() -> None:

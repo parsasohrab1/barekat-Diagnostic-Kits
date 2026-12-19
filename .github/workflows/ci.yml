@@ -1,10 +1,11 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
-    branches: [main, master, develop]
+    branches: [main, master, develop, development, "work/**"]
   pull_request:
-    branches: [main, master, develop]
+    branches: [main, master, develop, development]
 
 env:
   PYTHON_VERSION: "3.12"
@@ -15,15 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-
       - name: Install ruff
         run: pip install ruff==0.8.2
-
       - name: Ruff check
         run: ruff check src tests scripts
 
@@ -32,33 +30,91 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-
       - name: Install dependencies
-        run: pip install -e ".[dev]"
-
+        run: pip install -e ".[dev,training]"
       - name: Run tests
         run: pytest tests/ -v
+
+  audit-public-datasets:
+    name: Audit committed public qPCR archives
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Install audit dependency
+        run: pip install "pandas>=2.2,<3"
+      - name: Inspect archive schemas (no model fitting)
+        run: python scripts/audit_public_qpcr_archives.py --output reports/public_qpcr_schema.json
+      - name: Upload schema report
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-qpcr-schema-audit
+          path: reports/public_qpcr_schema.json
+          if-no-files-found: error
+          retention-days: 30
+
+  security-supply-chain:
+    name: Dependency vulnerability audit and SBOM
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+      - name: Install project dependencies and audit tooling
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,training]"
+          python -m pip install pip-audit
+      - name: Audit Python dependencies
+        run: |
+          mkdir -p reports
+          python -m pip freeze --exclude-editable > reports/audit-requirements.txt
+          pip-audit --strict --no-deps --requirement reports/audit-requirements.txt --format=json --output=reports/pip-audit.json
+      - name: Generate SPDX SBOM
+        if: always()
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: spdx-json
+          output-file: reports/parsel-diagnostics.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+      - name: Upload dependency audit and SBOM
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parsel-diagnostics-supply-chain
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 30
 
   docker-build:
     name: Docker build
     runs-on: ubuntu-latest
-    needs: [lint, test]
+    needs: [lint, test, security-supply-chain]
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Build API image
-        uses: docker/build-push-action@v6
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
         with:
           context: .
           file: Dockerfile
           push: false
-          tags: barekat-diagnostics:ci
+          load: true
+          tags: parsel-diagnostics:ci
+      - name: Verify runtime image is non-root and contains migrations
+        run: |
+          docker run --rm --entrypoint python parsel-diagnostics:ci -c "import os, pathlib, parsel_diagnostics; assert os.getuid() == 10001, f'unexpected UID: {os.getuid()}'; assert pathlib.Path('/app/alembic.ini').is_file(); assert pathlib.Path('/app/alembic/versions').is_dir(); assert pathlib.Path('/app/static/dashboard.html').is_file(); print('non-root runtime image, Alembic assets, and dashboard verified')"

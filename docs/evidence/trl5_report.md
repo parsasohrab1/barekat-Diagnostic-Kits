@@ -2,7 +2,7 @@
 
 Generated: 2026-10-07T20:47:26+00:00 | Python 3.10.1 | runtime 93.6 s
 
-> **Data provenance:** SIMULATED (barekat_diagnostics.data.curves). No patient or instrument data.
+> **Data provenance:** SIMULATED (parsel_diagnostics.data.curves). No patient or instrument data.
 > These results show the software chain behaves correctly under the simulator's stated assumptions. They are **not** clinical performance claims.
 
 **Overall: PASS**

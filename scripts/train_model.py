@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from barekat_diagnostics.ml.classifier import train_classifier
+from parsel_diagnostics.ml.classifier import train_classifier
 
 
 def main() -> None:

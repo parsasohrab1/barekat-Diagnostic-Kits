@@ -1,8 +1,8 @@
 """Tests for structured diagnosis reports."""
 
-from barekat_diagnostics.pipeline.report import build_diagnosis_report, determine_recommendation
-from barekat_diagnostics.kits.base import QCFlag, QCResult, QCSeverity
-from barekat_diagnostics.schemas import SampleInput
+from parsel_diagnostics.pipeline.report import build_diagnosis_report, determine_recommendation
+from parsel_diagnostics.kits.base import QCFlag, QCResult, QCSeverity
+from parsel_diagnostics.schemas import SampleInput
 
 
 def test_recommendation_invalid_on_critical():
@@ -24,7 +24,7 @@ def test_structured_report_has_clinical_metrics():
 
 
 def test_pdf_generation():
-  from barekat_diagnostics.reports.pdf import generate_report_pdf
+  from parsel_diagnostics.reports.pdf import generate_report_pdf
 
   sample = SampleInput(sample_id="S0001", kit_type="elisa", od_ratio=1.5, quality_score=0.9)
   qc = QCResult(passed=True, flags=[], is_reliable=True)

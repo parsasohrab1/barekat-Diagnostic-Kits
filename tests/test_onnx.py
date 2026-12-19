@@ -20,7 +20,7 @@ def test_export_raises_without_edge_deps(monkeypatch):
 
   monkeypatch.setattr(builtins, "__import__", mock_import)
 
-  from barekat_diagnostics.ml.onnx_export import export_sklearn_to_onnx
+  from parsel_diagnostics.ml.onnx_export import export_sklearn_to_onnx
 
   with pytest.raises(ImportError, match="edge extras"):
     export_sklearn_to_onnx("dummy.pkl")
@@ -35,7 +35,7 @@ def test_export_and_predict(tmp_path):
   import numpy as np
   from sklearn.ensemble import RandomForestClassifier
 
-  from barekat_diagnostics.ml.onnx_export import EdgeOnnxPredictor, export_sklearn_to_onnx
+  from parsel_diagnostics.ml.onnx_export import EdgeOnnxPredictor, export_sklearn_to_onnx
 
   model = RandomForestClassifier(n_estimators=10, random_state=42)
   X = np.random.rand(100, 4)
@@ -65,7 +65,7 @@ def test_benchmark(tmp_path):
   import numpy as np
   from sklearn.ensemble import RandomForestClassifier
 
-  from barekat_diagnostics.ml.onnx_export import benchmark_onnx, export_sklearn_to_onnx
+  from parsel_diagnostics.ml.onnx_export import benchmark_onnx, export_sklearn_to_onnx
 
   model = RandomForestClassifier(n_estimators=5, random_state=1)
   X = np.random.rand(50, 3)

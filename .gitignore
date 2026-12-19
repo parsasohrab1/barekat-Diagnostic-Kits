@@ -23,6 +23,10 @@ data/raw/*.csv
 !data/.gitkeep
 !data/models/.gitkeep
 
+# Public research datasets are downloaded locally and never committed
+data/real/*
+!data/real/README.md
+
 # IDE
 .idea/
 .vscode/
@@ -46,6 +50,12 @@ minio_data/
 Thumbs.db
 
 # Runtime artifacts
+artifacts/
 data/uploads/
 data/offline/*.db
 !data/offline/.gitkeep
+
+# Runtime research-model bundles (rebuild from documented source artifacts)
+data/models/**/*.joblib
+data/models/qpcr_curve/manifest.json
+data/models/hiv_standard/manifest.json

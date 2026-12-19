@@ -1,7 +1,7 @@
 """Tests for QC module."""
 
-from barekat_diagnostics.pipeline.qc import run_qc
-from barekat_diagnostics.schemas import SampleInput
+from parsel_diagnostics.pipeline.qc import run_qc
+from parsel_diagnostics.schemas import SampleInput
 
 
 def test_qc_passes_good_sample():

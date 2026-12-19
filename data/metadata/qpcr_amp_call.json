@@ -1,0 +1,50 @@
+{
+  "dataset": "qPCR-amp-call",
+  "repository": "https://github.com/bbrintz/qPCR-amp-call",
+  "zenodo_doi": "10.5281/zenodo.13798821",
+  "paper_doi": "10.12688/gatesopenres.16313.1",
+  "platform": "TaqMan Array Card (TAC)",
+  "license": {
+    "github": "CC0-1.0",
+    "zenodo_record": "CC-BY-4.0",
+    "paper_data_statement": "CC0-1.0",
+    "note": "Use the GitHub-hosted files; preserve attribution and resolve the archive-level licence discrepancy before redistributing the Zenodo ZIP."
+  },
+  "files": {
+    "raw_training.csv": {
+      "bytes": 30921212,
+      "rows": 8000,
+      "columns": 387,
+      "cycles": 40,
+      "cards": 100,
+      "channels": [
+        "fam",
+        "vic"
+      ],
+      "well_positions_per_row": 384,
+      "kind": "raw fluorescence curves"
+    },
+    "qpcr_training_data.csv": {
+      "bytes": 39852277,
+      "rows": 56539,
+      "columns": 63,
+      "truth_counts": {
+        "amplified": 8192,
+        "not_amplified": 48347
+      },
+      "ct_missing": 48347,
+      "kind": "derived features and manual amplification labels"
+    }
+  },
+  "intended_use": [
+    "amplification classification",
+    "Ct estimation for amplified reactions",
+    "analytical QC research"
+  ],
+  "prohibited_interpretation": [
+    "truth is not a disease diagnosis",
+    "paper-level performance is not a Parsel model result"
+  ],
+  "split_policy": "Group by card/run; do not split wells from one card across train and test.",
+  "retrieval": "scripts/download_public_datasets.py"
+}

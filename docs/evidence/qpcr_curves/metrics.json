@@ -1,0 +1,64 @@
+{
+  "primary_grouped_holdout": {
+    "n_total": 56539,
+    "n_train": 44987,
+    "n_holdout": 11552,
+    "train_cards": 74,
+    "holdout_cards": 19,
+    "card_overlap": 0,
+    "positive_holdout": 1869,
+    "negative_holdout": 9683,
+    "accuracy": 0.9967970914127424,
+    "balanced_accuracy": 0.9918287454412971,
+    "precision": 0.9956709956709957,
+    "sensitivity": 0.9844836811128946,
+    "specificity": 0.9991738097696995,
+    "f1": 0.9900457358084477,
+    "roc_auc": 0.9978799865860126,
+    "pr_auc": 0.9968762674118858,
+    "tn": 9675,
+    "fp": 8,
+    "fn": 29,
+    "tp": 1840
+  },
+  "ct_regression_on_true_positive_holdout": {
+    "n_train_positive": 6323,
+    "n_holdout_positive": 1869,
+    "mae": 0.6329578757286072,
+    "rmse": 1.24785296108223,
+    "r2": 0.9375181198120117,
+    "within_1_cycle": 0.8330658105939005,
+    "within_2_cycles": 0.9689673622257892
+  },
+  "secondary_niger_dataset_not_used_for_fitting": {
+    "n": 108675,
+    "accuracy": 0.9951230733839429,
+    "balanced_accuracy": 0.9936768967362464,
+    "precision": 0.9925080271138066,
+    "sensitivity": 0.9903239377366428,
+    "specificity": 0.99702985573585,
+    "f1": 0.9914147795380179,
+    "roc_auc": 0.9998345258890038,
+    "pr_auc": 0.9995514008885715,
+    "tn": 77543,
+    "fp": 231,
+    "fn": 299,
+    "tp": 30602,
+    "ct_regression_on_true_positives": {
+      "n_positive": 30901,
+      "mae": 0.7779499292373657,
+      "rmse": 1.1164022500331543,
+      "r2": 0.9585824012756348,
+      "within_1_cycle": 0.7125335749652115,
+      "within_2_cycles": 0.9453739361185722
+    }
+  },
+  "software": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "xgboost": "3.1.3",
+    "joblib": "1.5.3"
+  }
+}

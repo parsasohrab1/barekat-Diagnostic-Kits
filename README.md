@@ -1,142 +1,40 @@
-# barekat-Diagnostic-Kits
+# Parsel-Diagnostic-Kits
 
-Goal: develop intelligent software for analyzing raw diagnostic kit data (such as qPCR, sequencing or spectroscopy data) for accurate and rapid disease diagnosis.
+Goal: develop a research-use-only (RUO) software platform for importing, quality-checking, and analyzing selected qPCR research data. Current QPCR-CURVE and HIV-DILUTION modules do not make disease diagnoses.
+
+> **Current validation boundary — Research Use Only (RUO):** The current models are not clinically validated. Do not use them for screening, diagnosis, treatment decisions, patient reports, or patient viral-load estimation. The legacy /diagnosis/* and advanced DSS APIs are enabled only in local development. Staging and production must set LEGACY_DIAGNOSTIC_API_ENABLED=false and LEGACY_DSS_API_ENABLED=false; configuration validation rejects enabling them outside development. These routes describe legacy prototype/roadmap capabilities, not approved clinical functionality.
 
 ## Infrastructure Architecture
 
-```
-┌──────────────────┐     ┌──────────────┐     ┌─────────────────┐
-│  Lab Device /    │────▶│  FastAPI     │────▶│  PostgreSQL     │
-│  Sensor Input    │     │  REST API    │     │  (Samples)      │
-└──────────────────┘     └──────┬───────┘     └─────────────────┘
-                                  │
                     ┌─────────────┼─────────────┐
                     ▼             ▼             ▼
              ┌──────────┐  ┌──────────┐  ┌─────────────┐
-             │  Celery  │  │  MinIO   │  │  ML Model   │
+             │  Celery  │  │  MinIO Server (Chainguard container)    │  │  ML Model   │
              │  Worker  │  │  (S3)    │  │  (sklearn)  │
              └──────────┘  └──────────┘  └─────────────┘
-```
 
-### Services
+## Docker Compose development stack
 
-| Service | Port | Role |
-|--------|------|-----|
-| PostgreSQL | 5432 | Stores samples and diagnosis results |
-| Redis | 6379 | Celery queue |
-| MinIO | 9000/9001 | Stores raw curves |
-| API | 8000 | Diagnosis REST API |
+The Compose stack starts PostgreSQL, Redis, MinIO Server (Chainguard-maintained container distribution), the API, and the Celery worker. A one-shot migration service applies Alembic migrations before the API and worker start. The API readiness endpoint is /api/v1/health/ready.
 
-## Inputs
+For a fresh development checkout, copy .env.example to .env and review every development-only credential before starting the stack. If .env already exists, do not overwrite it blindly. Start with docker compose up --build. The dedicated GitHub Actions workflow also starts this stack and verifies database migrations, Redis round trips, S3-compatible object upload/download, API readiness, and Celery worker responsiveness.
 
-Raw sensor data, kit calibration information, and patient ID.
+The container image is Chainguard's maintained distribution of MinIO Server, not an upstream-published MinIO image or a MinIO fork. The MinIO server software is licensed under AGPL-3.0; review license obligations before redistribution or production use. This Compose configuration is for development and CI integration only. It is not a production deployment profile. Production requires unique secrets, pinned container image digests, TLS, backups, access policies, retention controls, and an environment-specific security review. The command docker compose down -v removes persistent development volumes and their contents.
 
-## Processing
+## Research model runtime bundles
 
-Preprocessing (noise removal, normalization), extraction of key features (such as the Ct value in qPCR), and use of a trained classification model (such as SVM, Random Forest or a neural network) for the final decision (positive/negative).
+Runtime model bundle packaging, checksum verification, API paths and smoke-test commands: [docs/RESEARCH_MODEL_BUNDLES_FA.md](docs/RESEARCH_MODEL_BUNDLES_FA.md).
 
-## Outputs
+## Research handoff package
 
-Diagnosis report, model confidence level, and an alert if unreliable data is present (automatic quality control).
-
-## Key Constraints
-
-High accuracy and specificity (Sensitivity/Specificity), short processing time for clinical use, ability to run on devices with limited processing power, and robustness against noise and laboratory variations.
-
-## Quick Start
+After committing all development changes and preparing the two local runtime model bundles, build the versioned RUO handoff in one command:
 
 ```bash
-cp .env.example .env
-pip install -e ".[dev]"
-docker compose up -d
-alembic upgrade head
-python scripts/generate_data.py --samples 800
-python scripts/train_model.py
-uvicorn barekat_diagnostics.api.main:app --reload
+python scripts/build_lab_handoff_package.py
 ```
 
-Or with the Makefile:
+The builder requires a clean Git worktree, runs the software preflight, snapshots the exact commit, adds the local model bundles, creates internal SHA-256 checksums and a ZIP sidecar, then runs the package verifier. Output is written to `artifacts/lab_handoff/`. A successful package build proves software/package integrity only; it does not establish clinical validity, laboratory validation, production readiness, or TRL 5.
 
-```bash
-make setup
-make infra
-make migrate
-make generate-data
-make train
-make api
-```
+## Pre-laboratory software readiness
 
-Infrastructure documentation: [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md)
-
-## API
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/v1/health` | Health check |
-| POST | `/api/v1/import/qpcr` | Import CSV/RDML from a qPCR instrument |
-| POST | `/api/v1/batches/` | Create a laboratory batch |
-| POST | `/api/v1/batches/{id}/controls` | Record positive/negative controls |
-| POST | `/api/v1/batches/{id}/validate` | Mandatory validation of controls |
-| POST | `/api/v1/diagnosis/analyze` | Sample analysis |
-| GET | `/api/v1/diagnosis/jobs` | List jobs |
-| POST | `/api/v1/diagnosis/reports/{id}/approve` | Result approval by a user |
-| GET | `/api/v1/audit/` | Audit log |
-| GET | `/api/v1/dashboard/summary` | Operator dashboard summary |
-| POST | `/api/v1/ml/evaluate-pilot` | Se/Sp + CI on pilot data |
-| GET | `/dashboard` | Laboratory operator UI |
-
-## Phase 3 — Edge / Fleet / Multi-center
-
-- Locked ONNX kiosk bundle: `python scripts/build_edge_bundle.py --version v1`
-- Resilient sync (retry/backoff + conflict): `POST /edge/offline/sync`
-- Model fleet: `/api/v1/fleet/releases` · `/manifest/{device_id}` · `scripts/fleet_update_device.py`
-- Multi-tenant: `/api/v1/tenants/` · `/centers/{id}/aggregate`
-- Latency SLA on a weak CPU: `EDGE_LATENCY_SLA_MS=100` + ORT single-thread
-
-```bash
-alembic upgrade head
-pip install -e ".[edge]"
-```
-
-## Phase 4 — Advanced Decision Support
-
-- Multi-disease/marker panel: `POST /api/v1/panels/` · `POST /api/v1/panels/analyze` (default `RESP-V1`)
-- Clinical explainability for the physician/biologist in the diagnosis report (`clinical_explanation`)
-- Multi-kit case (qPCR + ELISA): `POST /api/v1/cases/` · `/assays` · `/fuse`
-- Reassessment suggestion on suspicious QC: `GET /api/v1/reassessments/` · `POST .../accept`
-- Supervised learning (HITL): `POST /api/v1/hitl/feedback` · `/export` · `/retrain`
-
-```bash
-alembic upgrade head   # includes migration 007
-pytest tests/test_phase4_advanced_dss.py -q
-```
-
-
-## Project Structure
-
-```
-├── src/barekat_diagnostics/   # main code
-│   ├── api/                     # FastAPI
-│   ├── pipeline/                # QC, preprocessing, feature extraction
-│   ├── ml/                      # ML models
-│   └── data/                    # synthetic data generation
-├── scripts/                     # helper scripts
-├── data/                        # data and models
-├── tests/                       # tests
-└── docker-compose.yml           # Docker infrastructure
-```
-
-## Synthetic Data Generation Formula
-
-Data generation for diagnostic kits includes simulation of raw signals and final results.
-
-### Suggested Formula for qPCR Data
-
-1. **Baseline signal modeling**: for each sample, an exponential growth curve (Sigmoid) with different parameters (slope, inflection point) is generated.
-2. **Adding noise and error**: background noise (Gaussian), exponential phase fluctuations, and systematic calibration errors.
-3. **Generating clinical data**: each sample is assigned a true status (positive/negative).
-4. **Generating the final dataset**: a database of extracted features (Ct value) with true labels.
-
-```bash
-python scripts/generate_data.py --samples 800
-```
+The current RUO scope, engineering evidence, explicit out-of-scope items, and consolidated laboratory-validation gate are documented in [docs/evidence/PRELAB_SOFTWARE_READINESS_AND_LAB_GATE_2026-12-19_FA.md](docs/evidence/PRELAB_SOFTWARE_READINESS_AND_LAB_GATE_2026-12-19_FA.md). Product TRL remains 4 until the relevant-environment evaluation is completed and independently reviewed.

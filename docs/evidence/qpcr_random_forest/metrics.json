@@ -1,0 +1,67 @@
+{
+  "algorithm": "Random Forest",
+  "primary_card_grouped_holdout": {
+    "n": 56539,
+    "train_n": 44987,
+    "holdout_n": 11552,
+    "train_cards": 74,
+    "holdout_cards": 19,
+    "card_overlap": 0,
+    "accuracy": 0.9963642659279779,
+    "balanced_accuracy": 0.9907070175941719,
+    "precision": 0.9951219512195122,
+    "sensitivity": 0.9823434991974318,
+    "specificity": 0.9990705359909119,
+    "f1": 0.9886914378029079,
+    "roc_auc": 0.9976481593313826,
+    "pr_auc": 0.9960086011910632,
+    "tn": 9674,
+    "fp": 9,
+    "fn": 33,
+    "tp": 1836
+  },
+  "ct_regression_true_positive_holdout": {
+    "n_train_positive": 6323,
+    "n_holdout_positive": 1869,
+    "mae": 0.6497003717927642,
+    "rmse": 1.3489253349083299,
+    "r2": 0.9269865240048527,
+    "within_1_cycle": 0.8309256286784377,
+    "within_2_cycles": 0.9689673622257892
+  },
+  "secondary_niger_not_used_for_fitting": {
+    "n": 108675,
+    "accuracy": 0.995675178283874,
+    "balanced_accuracy": 0.9939358560658786,
+    "precision": 0.9948612872800598,
+    "sensitivity": 0.9899032393773665,
+    "specificity": 0.9979684727543909,
+    "f1": 0.9923760705943421,
+    "roc_auc": 0.9998283370924247,
+    "pr_auc": 0.999492982723458,
+    "tn": 77616,
+    "fp": 158,
+    "fn": 312,
+    "tp": 30589,
+    "ct_regression_true_positives": {
+      "n": 30901,
+      "mae": 0.79130943010142,
+      "rmse": 1.1708876398403922,
+      "r2": 0.9544410542088677,
+      "within_1_cycle": 0.7064496294618298,
+      "within_2_cycles": 0.9455357431798324
+    }
+  },
+  "software": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "limitations": [
+    "Research-only; not clinically validated.",
+    "Niger provenance and laboratory/instrument independence not established.",
+    "No EQA raw fluorescence curves available for model validation."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "archive": "dataverse_files.zip",
+  "source_url": "https://doi.org/10.7910/DVN/0QQNPF",
+  "source_hashes": {
+    "archive_sha256": "75ceeb0c9eee552f2e823a75a2644d22ee7fdd8de6b83e383875594f0e2c4b27",
+    "viralLoads.csv_sha256": "27e525c511d4e1b40f68878253bc65b305b46f5f7f2099ad13679800c9a6afe5"
+  },
+  "model_sha256": "33d8a4c8b6de440f99f2afe8a74fc8f5266c7bd77cf1280ef1608a567d945277",
+  "environment": {
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0",
+    "joblib": "1.5.3"
+  },
+  "model_file": "model.joblib",
+  "task": "research-only regression of log10(conc_given) for standard dilution samples",
+  "preprocessing_version": "hiv-standard-median-impute-indicator-v1",
+  "features": [
+    "cq_HIV",
+    "mr_HIV",
+    "fcna_HIV",
+    "cq_IC",
+    "mr_IC",
+    "fcna_IC"
+  ]
+}

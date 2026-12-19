@@ -3,231 +3,284 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Barekat Lab Operator</title>
+  <title>اپراتور آزمایشگاه پارسل</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1c1a;
-      --panel: #162824;
-      --line: #2a433c;
-      --text: #e7f2ee;
-      --muted: #9bb5ac;
-      --accent: #3d9b7a;
-      --warn: #d4a017;
-      --danger: #c45c5c;
-      --ok: #4caf82;
+      --bg : #0f1c1a;
+      --panel : #162824;
+      --line : #2a433c;
+      --text : #e7f2ee;
+      --muted : #9bb5ac;
+      --accent : #3d9b7a;
+      --warn : #d4a017;
+      --danger : #c45c5c;
+      --ok : #4caf82;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing : border-box; }
     body {
-      margin: 0;
-      font-family: "Vazirmatn", sans-serif;
+      margin : 0;
+      font-family : "Vazirmatn", sans-serif;
       background:
         radial-gradient(ellipse at 20% 0%, #1a3a32 0%, transparent 50%),
         linear-gradient(180deg, #0f1c1a 0%, #122421 100%);
-      color: var(--text);
-      min-height: 100vh;
+      color : var(--text);
+      min-height : 100vh;
     }
     header {
-      padding: 1.25rem 1.5rem;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
+      padding : 1.25rem 1.5rem;
+      border-bottom : 1px solid var(--line);
+      display : flex;
+      justify-content : space-between;
+      align-items : baseline;
+      gap : 1rem;
     }
     header h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      letter-spacing: 0.02em;
+      margin : 0;
+      font-size : 1.35rem;
+      letter-spacing : 0.02em;
     }
-    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    header p { margin : 0; color : var(--muted); font-size : 0.9rem; }
     main {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 1.25rem 1.5rem 3rem;
-      display: grid;
-      gap: 1.25rem;
+      max-width : 1100px;
+      margin : 0 auto;
+      padding : 1.25rem 1.5rem 3rem;
+      display : grid;
+      gap : 1.25rem;
     }
     .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 0.75rem;
+      display : grid;
+      grid-template-columns : repeat(auto-fit, minmax(140px, 1fr));
+      gap : 0.75rem;
     }
     .stat {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 0.9rem 1rem;
+      background : var(--panel);
+      border : 1px solid var(--line);
+      padding : 0.9rem 1rem;
     }
-    .stat strong { display: block; font-size: 1.5rem; margin-top: 0.2rem; }
-    .stat span { color: var(--muted); font-size: 0.8rem; }
+    .stat strong { display : block; font-size : 1.5rem; margin-top : 0.2rem; }
+    .stat span { color : var(--muted); font-size : 0.8rem; }
     section {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 1.1rem 1.2rem;
+      background : var(--panel);
+      border : 1px solid var(--line);
+      padding : 1.1rem 1.2rem;
     }
     section h2 {
-      margin: 0 0 0.85rem;
-      font-size: 1.05rem;
+      margin : 0 0 0.85rem;
+      font-size : 1.05rem;
     }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    label { display : block; font-size : 0.85rem; color : var(--muted); margin-bottom : 0.35rem; }
     input, select, button, textarea {
-      font: inherit;
-      border-radius: 0;
+      font : inherit;
+      border-radius : 0;
     }
     input, select, textarea {
-      width: 100%;
-      background: #0f1c1a;
-      border: 1px solid var(--line);
-      color: var(--text);
-      padding: 0.55rem 0.65rem;
-      margin-bottom: 0.7rem;
+      width : 100%;
+      background : #0f1c1a;
+      border : 1px solid var(--line);
+      color : var(--text);
+      padding : 0.55rem 0.65rem;
+      margin-bottom : 0.7rem;
     }
     button {
-      background: var(--accent);
-      color: #04140f;
-      border: none;
-      padding: 0.6rem 1rem;
-      font-weight: 700;
-      cursor: pointer;
+      background : var(--accent);
+      color : #04140f;
+      border : none;
+      padding : 0.6rem 1rem;
+      font-weight : 700;
+      cursor : pointer;
     }
-    button.secondary { background: transparent; color: var(--text); border: 1px solid var(--line); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    @media (max-width: 720px) { .row { grid-template-columns: 1fr; } }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    th, td { text-align: right; padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--line); }
-    th { color: var(--muted); font-weight: 600; }
+    button.secondary { background : transparent; color : var(--text); border : 1px solid var(--line); }
+    button:disabled { opacity : 0.5; cursor : not-allowed; }
+    .row { display : grid; grid-template-columns : 1fr 1fr; gap : 0.75rem; }
+    @media (max-width : 720px) { .row { grid-template-columns : 1fr; } }
+    table { width : 100%; border-collapse : collapse; font-size : 0.88rem; }
+    th, td { text-align : right; padding : 0.55rem 0.4rem; border-bottom : 1px solid var(--line); }
+    th { color : var(--muted); font-weight : 600; }
     .badge {
-      display: inline-block;
-      padding: 0.15rem 0.45rem;
-      font-size: 0.75rem;
-      border: 1px solid var(--line);
+      display : inline-block;
+      padding : 0.15rem 0.45rem;
+      font-size : 0.75rem;
+      border : 1px solid var(--line);
     }
-    .badge.ok { color: var(--ok); border-color: var(--ok); }
-    .badge.warn { color: var(--warn); border-color: var(--warn); }
-    .badge.fail { color: var(--danger); border-color: var(--danger); }
-    .msg { margin-top: 0.6rem; color: var(--muted); font-size: 0.85rem; white-space: pre-wrap; }
-    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .badge.ok { color : var(--ok); border-color : var(--ok); }
+    .badge.warn { color : var(--warn); border-color : var(--warn); }
+    .badge.fail { color : var(--danger); border-color : var(--danger); }
+    .msg { margin-top : 0.6rem; color : var(--muted); font-size : 0.85rem; white-space : pre-wrap; }
+    .actions { display : flex; gap : 0.5rem; flex-wrap : wrap; }
+    .live-head { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .live-indicator { display:inline-flex; align-items:center; gap:.45rem; color:var(--muted); font-size:.82rem; }
+    .live-dot { width:.55rem; height:.55rem; border-radius:50%; background:var(--ok); display:inline-block; }
+    .live-dot.warn { background:var(--warn); } .live-dot.fail { background:var(--danger); }
+    .live-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:.7rem; margin-top:.8rem; }
+    .live-card { border:1px solid var(--line); padding:.8rem; background:#10211d; min-width:0; }
+    .live-card strong { display:block; font-size:1.12rem; margin:.25rem 0; overflow-wrap:anywhere; }
+    .live-card small { color:var(--muted); font-size:.76rem; }
+    .live-card .badge { margin-top:.2rem; }
+    .meter { height:6px; background:#263b35; margin-top:.55rem; overflow:hidden; }
+    .meter > span { display:block; height:100%; width:0; background:var(--accent); transition:width .35s ease; }
+    .live-foot { color:var(--muted); font-size:.78rem; margin-top:.8rem; }
+    header { position:sticky; top:0; z-index:5; background:rgba(15,28,26,.94); backdrop-filter:blur(12px); align-items:center; }
+    main { max-width:1320px; }
+    section, .stat, .live-card { border-radius:12px; }
+    section { box-shadow:0 10px 30px rgba(0,0,0,.12); }
+    button { border-radius:8px; transition:filter .15s ease, transform .15s ease; }
+    button:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    input, select, textarea { border-radius:8px; }
+    .notice { border:1px solid #78632b; background:rgba(212,160,23,.09); color:#f1d58a; border-radius:10px; padding:.75rem 1rem; font-size:.84rem; line-height:1.9; }
+    .alert-list { display:grid; gap:.45rem; margin-top:.8rem; }
+    .alert-item { border-right:3px solid var(--warn); background:#182923; padding:.55rem .75rem; border-radius:6px; font-size:.82rem; }
+    .alert-item.fail { border-color:var(--danger); }
+    .alert-item.ok { border-color:var(--ok); }
+    .trend-card { border:1px solid var(--line); background:#10211d; border-radius:10px; padding:.75rem; min-width:0; }
+    .trend-card strong { display:block; font-size:.95rem; margin:.2rem 0; }
+    .trend-card small { color:var(--muted); }
+    .trend-card svg { width:100%; height:58px; display:block; overflow:visible; }
+    .live-card, .trend-card { overflow-wrap:anywhere; }
+    table { min-width:560px; }
+    @media (max-width:720px) {
+      header { padding:1rem; align-items:flex-start; }
+      header h1 { font-size:1.1rem; }
+      main { padding:1rem .75rem 2rem; }
+      section { padding:.9rem; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <h1>Barekat Lab Operator</h1>
-      <p>qPCR upload · Job status · QC · Report approval</p>
+      <h1>اپراتور آزمایشگاه پارسل</h1>
+      <p>ورود داده‌های qPCR · وضعیت پردازش‌ها · کنترل کیفیت · تأیید گزارش</p>
     </div>
     <div class="actions">
-      <button class="secondary" id="btnRefresh">Refresh</button>
+      <button class="secondary" id="btnRefresh">بروزرسانی</button>
     </div>
   </header>
   <main>
+    <div class="notice">محیط پژوهشی (RUO): این پنل برای پایش فنی و گردش‌کار پژوهشی است؛ داده‌ها و خروجی‌های آن به‌تنهایی اعتبار تشخیصی یا مجوز تصمیم‌گیری بالینی ایجاد نمی‌کنند.</div>
     <div class="stats" id="stats"></div>
 
+    <section id="liveMonitor">
+      <div class="live-head">
+        <h2>پایش زنده سامانه</h2>
+        <span class="live-indicator"><i class="live-dot" id="liveDot"></i><span id="liveState">در حال اتصال…</span></span>
+      </div>
+      <div class="live-grid" id="serviceGrid">
+        <div class="live-card"><small>پایش</small><strong>در حال اتصال…</strong></div>
+      </div>
+      <div class="live-grid" id="resourceGrid"></div>
+      <div class="live-head" style="margin-top:1rem"><h2>روند منابع در ۲٫۵ دقیقه اخیر</h2><small>بر پایه ۳۰ نمونه اخیر؛ تاریخچه فقط تا زمان بازبودن این صفحه نگهداری می‌شود.</small></div>
+      <div class="live-grid" id="trendGrid"></div>
+      <div class="alert-list" id="alertsPanel" aria-live="polite"></div>
+      <div class="live-foot">این هشدارها صرفاً درون داشبورد نمایش داده می‌شوند و جایگزین اعلان سمت سرور یا سامانه مدیریت رخداد نیستند.</div>
+      <div class="live-foot" id="liveUpdated">بروزرسانی خودکار : هر ۵ ثانیه · در انتظار نخستین نمونه پایش</div>
+    </section>
+
     <section>
-      <h2>Import instrument output (CSV / RDML)</h2>
+      <h2>ورود خروجی دستگاه (CSV / RDML)</h2>
       <div class="row">
         <div>
-          <label>File</label>
+          <label>فایل داده</label>
           <input type="file" id="qpcrFile" accept=".csv,.rdml,.xml" />
         </div>
         <div>
-          <label>Format</label>
+          <label>قالب فایل</label>
           <select id="qpcrFormat">
-            <option value="auto">auto</option>
-            <option value="csv">csv</option>
-            <option value="rdml">rdml</option>
+            <option value="auto">تشخیص خودکار</option>
+            <option value="csv">CSV</option>
+            <option value="rdml">RDML</option>
           </select>
         </div>
       </div>
       <div class="row">
         <div>
-          <label>Calibration lot</label>
+          <label>شماره سری ساخت کالیبراسیون</label>
           <input id="calLot" placeholder="LOT-2026-A" />
         </div>
         <div>
-          <label>Batch ID</label>
+          <label>شناسه بچ</label>
           <input id="batchIdImport" placeholder="BATCH-001" />
         </div>
       </div>
-      <button id="btnImport">Upload and register samples</button>
+      <button id="btnImport">بارگذاری و ثبت نمونه‌ها</button>
       <div class="msg" id="importMsg"></div>
     </section>
 
     <section>
-      <h2>Batch and Positive / Negative Control</h2>
+      <h2>بچ و کنترل مثبت / منفی</h2>
       <div class="row">
         <div>
-          <label>Batch ID</label>
+          <label>شناسه بچ</label>
           <input id="batchId" placeholder="BATCH-001" />
         </div>
         <div>
-          <label>Lot Number</label>
+          <label>شماره سری ساخت کیت</label>
           <input id="lotNumber" placeholder="LOT-2026-A" />
         </div>
       </div>
       <div class="actions">
-        <button id="btnCreateBatch">Create batch</button>
-        <button class="secondary" id="btnValidateBatch">Validate controls</button>
+        <button id="btnCreateBatch">ایجاد بچ</button>
+        <button class="secondary" id="btnValidateBatch">اعتبارسنجی کنترل‌ها</button>
       </div>
       <div class="row" style="margin-top:0.8rem">
         <div>
-          <label>Positive control sample</label>
+          <label>شناسه نمونه کنترل مثبت</label>
           <input id="posCtrl" placeholder="PC-001" />
         </div>
         <div>
-          <label>Negative control sample</label>
+          <label>شناسه نمونه کنترل منفی</label>
           <input id="negCtrl" placeholder="NC-001" />
         </div>
       </div>
       <div class="row">
         <div>
-          <label>Positive control Ct</label>
+          <label>مقدار Ct کنترل مثبت</label>
           <input id="posCt" type="number" step="0.1" placeholder="24.5" />
         </div>
         <div>
-          <label>Negative control Ct</label>
+          <label>مقدار Ct کنترل منفی</label>
           <input id="negCt" type="number" step="0.1" placeholder="40.0" />
         </div>
       </div>
-      <button class="secondary" id="btnRegisterControls">Register controls</button>
+      <button class="secondary" id="btnRegisterControls">ثبت کنترل‌ها</button>
       <div class="msg" id="batchMsg"></div>
     </section>
 
     <section>
-      <h2>Jobs Status</h2>
+      <h2>وضعیت پردازش‌ها</h2>
       <div id="jobsTable"></div>
     </section>
 
     <section>
-      <h2>Recent Samples and QC</h2>
+      <h2>نمونه‌های اخیر و کنترل کیفیت</h2>
       <div id="samplesTable"></div>
     </section>
 
     <section>
-      <h2>Report Approval</h2>
+      <h2>تأیید گزارش</h2>
       <div class="row">
         <div>
-          <label>Report ID</label>
+          <label>شناسه گزارش</label>
           <input id="reportId" type="number" placeholder="1" />
         </div>
         <div>
-          <label>Decision</label>
+          <label>تصمیم نهایی</label>
           <select id="approvalDecision">
-            <option value="approved">Approve</option>
-            <option value="rejected">Reject</option>
+            <option value="approved">تأیید</option>
+            <option value="rejected">رد</option>
           </select>
         </div>
       </div>
-      <label>Note</label>
-      <textarea id="approvalNote" rows="2" placeholder="Pathologist approval"></textarea>
-      <button id="btnApprove">Record approval</button>
+      <label>یادداشت</label>
+      <textarea id="approvalNote" rows="2" placeholder="توضیحات تأییدکننده"></textarea>
+      <button id="btnApprove">ثبت تصمیم</button>
       <div class="msg" id="approveMsg"></div>
     </section>
 
     <section>
-      <h2>Pilot Evaluation (Se/Sp + CI)</h2>
-      <button id="btnPilotEval">Run evaluation on data/pilot/pilot_qpcr.csv</button>
+      <h2>ارزیابی پایلوت (حساسیت / ویژگی + فاصله اطمینان)</h2>
+      <button id="btnPilotEval">اجرای ارزیابی روی داده پایلوت</button>
       <div class="msg" id="pilotMsg"></div>
     </section>
   </main>
@@ -239,10 +292,14 @@
       const res = await fetch(API + path, options);
       const text = await res.text();
       let data;
-      try { data = text ? JSON.parse(text) : {}; } catch { data = { detail: text }; }
+      try { data = text ? JSON.parse(text)  : {}; } catch { data = { detail : text }; }
       if (!res.ok) throw new Error(data.detail || res.statusText);
       return data;
     }
+
+    const statusLabels = { healthy:"سالم", degraded:"دارای اختلال", unhealthy:"ناسالم", unknown:"نامشخص", completed:"تکمیل‌شده", validated:"اعتبارسنجی‌شده", approved:"تأییدشده", ok:"موفق", pending:"در انتظار", running:"در حال اجرا", controls_pending:"در انتظار کنترل‌ها", open:"باز", failed:"ناموفق", rejected:"ردشده" };
+    const roleLabels = { patient:"نمونه بیمار", positive_control:"کنترل مثبت", negative_control:"کنترل منفی", standard:"استاندارد", blank:"بلانک", unknown:"نامشخص" };
+    const telemetryHistory = [];
 
     function badge(status) {
       const s = String(status || "").toLowerCase();
@@ -250,38 +307,38 @@
       if (["completed", "validated", "approved", "ok"].includes(s)) cls = "ok";
       else if (["pending", "running", "controls_pending", "open"].includes(s)) cls = "warn";
       else if (["failed", "rejected"].includes(s)) cls = "fail";
-      return `<span class="badge ${cls}">${status}</span>`;
+      return `<span class="badge ${cls}">${statusLabels[s] || status || "نامشخص"}</span>`;
     }
 
     async function refreshSummary() {
       const s = await api("/dashboard/summary");
       document.getElementById("stats").innerHTML = [
-        ["Samples", s.samples_total],
-        ["Pending", s.samples_pending],
-        ["Active jobs", s.jobs_running],
-        ["Completed jobs", s.jobs_completed],
-        ["Open batches", s.batches_open],
-        ["Validated batches", s.batches_validated],
-        ["Awaiting approval", s.reports_pending_approval],
-        ["Failed QC", s.recent_qc_failures],
-      ].map(([k, v]) => `<div class="stat"><span>${k}</span><strong>${v}</strong></div>`).join("");
+        ["کل نمونه‌ها", s.samples_total],
+        ["در انتظار", s.samples_pending],
+        ["پردازش‌های فعال", s.jobs_running],
+        ["پردازش‌های تکمیل‌شده", s.jobs_completed],
+        ["بچ‌های باز", s.batches_open],
+        ["بچ‌های اعتبارسنجی‌شده", s.batches_validated],
+        ["گزارش‌های منتظر تأیید", s.reports_pending_approval],
+        ["موارد مردود کنترل کیفیت", s.recent_qc_failures],
+      ].map(([k, v]) => `<div class="stat"><span>${k}</span><strong>${Number(v).toLocaleString("fa-IR")}</strong></div>`).join("");
     }
 
     async function refreshJobs() {
       const jobs = await api("/diagnosis/jobs?limit=20");
       if (!jobs.length) {
-        document.getElementById("jobsTable").innerHTML = "<p class='msg'>No jobs recorded</p>";
+        document.getElementById("jobsTable").innerHTML = "<p class='msg'>هنوز پردازشی ثبت نشده است</p>";
         return;
       }
       document.getElementById("jobsTable").innerHTML = `
         <table>
-          <thead><tr><th>Job</th><th>Sample</th><th>Status</th><th>Progress</th></tr></thead>
+          <thead><tr><th>شناسه پردازش</th><th>نمونه</th><th>وضعیت</th><th>پیشرفت</th></tr></thead>
           <tbody>
             ${jobs.map(j => `<tr>
               <td>${j.job_id.slice(0, 8)}…</td>
               <td>${j.sample_id}</td>
               <td>${badge(j.status)}</td>
-              <td>${Math.round((j.progress || 0) * 100)}%</td>
+              <td>${Math.round((j.progress || 0) * 100).toLocaleString("fa-IR")}%</td>
             </tr>`).join("")}
           </tbody>
         </table>`;
@@ -290,16 +347,16 @@
     async function refreshSamples() {
       const samples = await api("/samples/?limit=20");
       if (!samples.length) {
-        document.getElementById("samplesTable").innerHTML = "<p class='msg'>No samples</p>";
+        document.getElementById("samplesTable").innerHTML = "<p class='msg'>هنوز نمونه‌ای ثبت نشده است</p>";
         return;
       }
       document.getElementById("samplesTable").innerHTML = `
         <table>
-          <thead><tr><th>Sample</th><th>Role</th><th>Batch</th><th>Status</th><th>Lot</th></tr></thead>
+          <thead><tr><th>شناسه نمونه</th><th>نقش نمونه</th><th>بچ</th><th>وضعیت</th><th>سری ساخت</th></tr></thead>
           <tbody>
             ${samples.map(s => `<tr>
               <td>${s.sample_id}</td>
-              <td>${s.sample_role || "patient"}</td>
+              <td>${roleLabels[s.sample_role] || s.sample_role || "نمونه بیمار"}</td>
               <td>${s.batch_id || "—"}</td>
               <td>${badge(s.status)}</td>
               <td>${s.calibration_lot || "—"}</td>
@@ -308,17 +365,100 @@
         </table>`;
     }
 
-    async function refreshAll() {
-      await Promise.all([refreshSummary(), refreshJobs(), refreshSamples()]);
+    function formatBytes(value) {
+      if (value === null || value === undefined) return "نامشخص";
+      const units = ["B", "KB", "MB", "GB", "TB"];
+      let n = Number(value), i = 0;
+      while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
+      return `${n.toLocaleString("fa-IR",{maximumFractionDigits:i ? 1 : 0})} ${units[i]}`;
     }
 
-    document.getElementById("btnRefresh").onclick = () => refreshAll().catch(e => alert(e.message));
+    function serviceLabel(key) {
+      return ({api:"API", postgres:"PostgreSQL", redis:"Redis", minio:"MinIO", celery_worker:"کارگر پردازش Celery"})[key] || key;
+    }
+
+    async function refreshLive() {
+      const dot = document.getElementById("liveDot");
+      try {
+        const data = await api("/dashboard/live");
+        const states = Object.values(data.services || {}).map(s => s.status);
+        const good = states.filter(s => s === "healthy").length;
+        const overall = data.status || "unknown";
+        dot.className = "live-dot" + (overall === "healthy" ? ""  : overall === "degraded" ? " warn"  : " fail");
+        document.getElementById("liveState").textContent = `${statusLabels[overall] || "نامشخص"} · ${good} از ${states.length} سرویس سالم`;
+        document.getElementById("serviceGrid").innerHTML = Object.entries(data.services || {}).map(([key, item]) => {
+          const state = item.status || "unknown";
+          const cls = state === "healthy" ? "ok"  : state === "degraded" ? "warn"  : "fail";
+          const details = key === "celery_worker" ? `${(item.workers || []).length.toLocaleString("fa-IR")} کارگر · ${(item.active_tasks || 0).toLocaleString("fa-IR")} فعال · ${(item.reserved_tasks || 0).toLocaleString("fa-IR")} رزروشده · ${item.latency_ms ?? "—"} میلی‌ثانیه` :
+            item.latency_ms !== undefined ? `${Number(item.latency_ms).toLocaleString("fa-IR")} میلی‌ثانیه`  : item.error || "آزمون اتصال انجام شد";
+          return `<div class="live-card"><small>${serviceLabel(key)}</small><strong><span class="badge ${cls}">${statusLabels[state] || state}</span></strong><small>${details}</small></div>`;
+        }).join("");
+        const r = data.resources || {}, j = data.jobs || {};
+        const memPct = r.memory_used_bytes && r.memory_limit_bytes ? Math.min(100, r.memory_used_bytes / r.memory_limit_bytes * 100)  : null;
+        const diskPct = r.disk_used_bytes && r.disk_total_bytes ? Math.min(100, r.disk_used_bytes / r.disk_total_bytes * 100)  : null;
+        telemetryHistory.push({time:data.timestamp, cpu:r.cpu_percent, ram:memPct, queue:data.services?.redis?.queue_depth});
+        if (telemetryHistory.length > 30) telemetryHistory.shift();
+        function trendCard(title, key, unit) {
+          const values = telemetryHistory.map(x => x[key]).filter(v => Number.isFinite(v));
+          if (!values.length) return '<div class="trend-card"><small>' + title + '</small><strong>داده‌ای در دسترس نیست</strong><small>پس از دریافت نمونه‌های معتبر نمایش داده می‌شود.</small></div>';
+          const min = Math.min(...values), max = Math.max(...values);
+          const points = values.map((v,i) => {
+            const x = values.length === 1 ? 160 : 6 + i * 308 / (values.length - 1);
+            const y = 48 - ((v - min) / (max - min || 1)) * 38;
+            return x.toFixed(1) + ',' + y.toFixed(1);
+          }).join(' ');
+          const last = values[values.length - 1];
+          return '<div class="trend-card"><small>' + title + '</small><strong>' + Number(last).toLocaleString("fa-IR",{maximumFractionDigits:1}) + unit + '</strong><svg viewBox="0 0 320 56" role="img" aria-label="روند ' + title + '"><polyline points="' + points + '" fill="none" stroke="#58c49a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><small>کمینه: ' + min.toLocaleString("fa-IR",{maximumFractionDigits:1}) + unit + ' · بیشینه: ' + max.toLocaleString("fa-IR",{maximumFractionDigits:1}) + unit + '</small></div>';
+        }
+        document.getElementById("trendGrid").innerHTML = [
+          trendCard("مصرف پردازنده کانتینر API","cpu","٪"),
+          trendCard("مصرف حافظه کانتینر API","ram","٪"),
+          trendCard("عمق صف Redis","queue"," وظیفه")
+        ].join("");
+        const alerts = [];
+        for (const [key, item] of Object.entries(data.services || {})) {
+          if (item.status !== "healthy") alerts.push({level:item.status === "unhealthy" ? "fail" : "warn", text:"سرویس " + serviceLabel(key) + " در وضعیت " + (statusLabels[item.status] || item.status) + " است."});
+        }
+        if (r.cpu_percent !== null && r.cpu_percent >= 85) alerts.push({level:"warn",text:"مصرف پردازنده کانتینر API به ۸۵٪ یا بیشتر رسیده است."});
+        if (memPct !== null && memPct >= 85) alerts.push({level:"warn",text:"مصرف حافظه کانتینر API به ۸۵٪ یا بیشتر رسیده است."});
+        if (diskPct !== null && diskPct >= 90) alerts.push({level:"warn",text:"فضای Volume داده به ۹۰٪ یا بیشتر رسیده است."});
+        if (!alerts.length) alerts.push({level:"ok",text:"در نمونه فعلی، مورد غیرعادی در سرویس‌های پایش‌شده مشاهده نشد."});
+        document.getElementById("alertsPanel").innerHTML = alerts.map(a => '<div class="alert-item ' + a.level + '">' + a.text + '</div>').join("");
+        const resourceCards = [
+          ["پردازنده کانتینر API · مقیاس یک هسته", r.cpu_percent === null ? "در دسترس نیست"  : `${r.cpu_percent}%`, r.cpu_percent],
+          ["حافظه RAM کانتینر API", r.memory_used_bytes == null ? "نامشخص"  : r.memory_limit_bytes == null ? formatBytes(r.memory_used_bytes)  : `${formatBytes(r.memory_used_bytes)} / ${formatBytes(r.memory_limit_bytes)}`, memPct],
+          ["فضای داده متصل‌شده", r.disk_used_bytes == null ? "نامشخص"  : `${formatBytes(r.disk_used_bytes)} / ${formatBytes(r.disk_total_bytes)}`, diskPct],
+          ["پردازش‌ها · در انتظار", j.pending ?? 0, null],
+          ["پردازش‌ها · در حال اجرا", j.running ?? 0, null],
+          ["پردازش‌ها · تکمیل‌شده", j.completed ?? 0, null],
+          ["پردازش‌ها · ناموفق", j.failed ?? 0, null],
+          ["تعداد وظایف در صف Redis", data.services?.redis?.queue_depth ?? "نامشخص", null],
+          ["حافظه مصرفی Redis", formatBytes(data.services?.redis?.used_memory_bytes), null]
+        ];
+        document.getElementById("resourceGrid").innerHTML = resourceCards.map(([label, value, pct]) =>
+          `<div class="live-card"><small>${label}</small><strong>${value}</strong>${pct === null || pct === undefined ? ""  : `<div class="meter"><span style="width:${Math.max(0, Math.min(100, pct))}%"></span></div>`}</div>`
+        ).join("");
+        document.getElementById("liveUpdated").textContent =
+          `بروزرسانی خودکار : هر ۵ ثانیه · آخرین دریافت : ${new Date(data.timestamp * 1000).toLocaleTimeString("fa-IR")} · دامنه داده : کانتینر API و آزمون سرویس‌های وابسته`;
+      } catch (e) {
+        dot.className = "live-dot fail";
+        document.getElementById("liveState").textContent = "پایش در دسترس نیست";
+        document.getElementById("serviceGrid").innerHTML = `<div class="live-card"><strong>داده پایش دریافت نشد</strong><small>${e.message}</small></div>`;
+        document.getElementById("liveUpdated").textContent = "دریافت داده‌های پایش ممکن نشد. داشبورد به‌صورت خودکار دوباره تلاش می‌کند.";
+      }
+    }
+
+    async function refreshAll() {
+      await Promise.allSettled([refreshSummary(), refreshJobs(), refreshSamples(), refreshLive()]);
+    }
+
+    document.getElementById("btnRefresh").onclick = () => refreshAll();
 
     document.getElementById("btnImport").onclick = async () => {
       const msg = document.getElementById("importMsg");
       try {
         const file = document.getElementById("qpcrFile").files[0];
-        if (!file) throw new Error("No file selected");
+        if (!file) throw new Error("فایلی انتخاب نشده است");
         const fd = new FormData();
         fd.append("file", file);
         fd.append("format", document.getElementById("qpcrFormat").value);
@@ -327,10 +467,10 @@
         if (lot) fd.append("calibration_lot", lot);
         if (batch) fd.append("batch_id", batch);
         fd.append("persist", "true");
-        const res = await fetch(API + "/import/qpcr", { method: "POST", body: fd });
+        const res = await fetch(API + "/import/qpcr", { method : "POST", body : fd });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Error");
-        msg.textContent = `Imported: ${data.imported}\n` + JSON.stringify(data.summary, null, 2);
+        if (!res.ok) throw new Error(data.detail || "خطا");
+        msg.textContent = `تعداد واردشده : ${data.imported}\n` + JSON.stringify(data.summary, null, 2);
         await refreshAll();
       } catch (e) { msg.textContent = e.message; }
     };
@@ -339,16 +479,16 @@
       const msg = document.getElementById("batchMsg");
       try {
         const body = {
-          batch_id: document.getElementById("batchId").value.trim(),
-          lot_number: document.getElementById("lotNumber").value.trim(),
-          kit_type: "qpcr",
+          batch_id : document.getElementById("batchId").value.trim(),
+          lot_number : document.getElementById("lotNumber").value.trim(),
+          kit_type : "qpcr",
         };
         const data = await api("/batches/", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
+          method : "POST",
+          headers : { "Content-Type" : "application/json" },
+          body : JSON.stringify(body),
         });
-        msg.textContent = `Batch created: ${data.batch_id} (${data.status})`;
+        msg.textContent = `بچ ایجاد شد : ${data.batch_id} (${statusLabels[data.status] || data.status})`;
         await refreshSummary();
       } catch (e) { msg.textContent = e.message; }
     };
@@ -358,17 +498,17 @@
       try {
         const batchId = document.getElementById("batchId").value.trim();
         const body = {
-          positive_control_sample_id: document.getElementById("posCtrl").value.trim() || null,
-          negative_control_sample_id: document.getElementById("negCtrl").value.trim() || null,
-          positive_control_ct: Number(document.getElementById("posCt").value) || null,
-          negative_control_ct: Number(document.getElementById("negCt").value) || null,
+          positive_control_sample_id : document.getElementById("posCtrl").value.trim() || null,
+          negative_control_sample_id : document.getElementById("negCtrl").value.trim() || null,
+          positive_control_ct : Number(document.getElementById("posCt").value) || null,
+          negative_control_ct : Number(document.getElementById("negCt").value) || null,
         };
         const data = await api(`/batches/${batchId}/controls`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
+          method : "POST",
+          headers : { "Content-Type" : "application/json" },
+          body : JSON.stringify(body),
         });
-        msg.textContent = `Controls registered\npos Ct=${data.positive_control_ct} · neg Ct=${data.negative_control_ct}`;
+        msg.textContent = `کنترل‌ها ثبت شدند\nCt مثبت=${data.positive_control_ct} · Ct منفی=${data.negative_control_ct}`;
       } catch (e) { msg.textContent = e.message; }
     };
 
@@ -376,8 +516,8 @@
       const msg = document.getElementById("batchMsg");
       try {
         const batchId = document.getElementById("batchId").value.trim();
-        const data = await api(`/batches/${batchId}/validate`, { method: "POST" });
-        msg.textContent = `${data.validation_message}\nvalidated=${data.controls_validated}`;
+        const data = await api(`/batches/${batchId}/validate`, { method : "POST" });
+        msg.textContent = `${data.validation_message}\nاعتبارسنجی کنترل‌ها=${data.controls_validated}`;
         await refreshSummary();
       } catch (e) { msg.textContent = e.message; }
     };
@@ -387,15 +527,15 @@
       try {
         const id = document.getElementById("reportId").value;
         const body = {
-          decision: document.getElementById("approvalDecision").value,
-          note: document.getElementById("approvalNote").value || null,
+          decision : document.getElementById("approvalDecision").value,
+          note : document.getElementById("approvalNote").value || null,
         };
         const data = await api(`/diagnosis/reports/${id}/approve`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
+          method : "POST",
+          headers : { "Content-Type" : "application/json" },
+          body : JSON.stringify(body),
         });
-        msg.textContent = `Report ${data.report_id}: ${data.approval_status} by ${data.approved_by_email}`;
+        msg.textContent = `گزارش ${data.report_id} : ${statusLabels[data.approval_status] || data.approval_status} توسط ${data.approved_by_email}`;
         await refreshSummary();
       } catch (e) { msg.textContent = e.message; }
     };
@@ -404,21 +544,26 @@
       const msg = document.getElementById("pilotMsg");
       try {
         const data = await api("/ml/evaluate-pilot", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ data_path: "data/pilot/pilot_qpcr.csv" }),
+          method : "POST",
+          headers : { "Content-Type" : "application/json" },
+          body : JSON.stringify({ data_path : "data/pilot/pilot_qpcr.csv" }),
         });
         msg.textContent =
-          `Accuracy: ${data.accuracy.toFixed(3)}\n` +
-          `Sensitivity: ${data.sensitivity.value.toFixed(3)} ` +
+          `صحت : ${data.accuracy.toFixed(3)}\n` +
+          `حساسیت : ${data.sensitivity.value.toFixed(3)} ` +
           `[${data.sensitivity.ci_lower.toFixed(3)}, ${data.sensitivity.ci_upper.toFixed(3)}]\n` +
-          `Specificity: ${data.specificity.value.toFixed(3)} ` +
+          `ویژگی : ${data.specificity.value.toFixed(3)} ` +
           `[${data.specificity.ci_lower.toFixed(3)}, ${data.specificity.ci_upper.toFixed(3)}]\n` +
-          `ROC-AUC: ${data.roc_auc.toFixed(3)}`;
+          `مساحت زیر منحنی ROC : ${data.roc_auc.toFixed(3)}`;
       } catch (e) { msg.textContent = e.message; }
     };
 
-    refreshAll().catch(e => console.error(e));
+    async function pollDashboard() {
+      await refreshAll();
+      window.setTimeout(pollDashboard, 5000);
+    }
+
+    pollDashboard();
   </script>
 </body>
 </html>

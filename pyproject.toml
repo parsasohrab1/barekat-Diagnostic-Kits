@@ -1,5 +1,5 @@
 [project]
-name = "barekat-diagnostics"
+name = "parsel-diagnostics"
 version = "0.1.0"
 description = "Intelligent platform for analyzing diagnostic kit data (qPCR, ELISA, spectroscopy)"
 readme = "README.md"
@@ -10,6 +10,7 @@ dependencies = [
     "sqlalchemy>=2.0.36",
     "alembic>=1.14.0",
     "psycopg2-binary>=2.9.10",
+    "psycopg[binary]>=3.2.3",
     "pydantic>=2.10.0",
     "pydantic-settings>=2.6.0",
     "celery[redis]>=5.4.0",
@@ -24,7 +25,7 @@ dependencies = [
     "structlog>=24.4.0",
     "prometheus-client>=0.21.0",
     "fpdf2>=2.8.0",
-    "python-jose[cryptography]>=3.3.0",
+    "PyJWT[crypto]>=2.10.1",
     "passlib[bcrypt]>=1.7.4",
     "bcrypt>=4.0.0,<4.1",
 ]
@@ -43,6 +44,10 @@ edge = [
     "skl2onnx>=1.17.0",
 ]
 
+training = [
+    "xgboost==3.4.1",
+]
+
 [build-system]
 requires = ["setuptools>=75.0"]
 build-backend = "setuptools.build_meta"
@@ -52,8 +57,17 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 100
+indent-width = 2
 target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/train_qpcr_curve_models.py" = ["E701", "E702"]
+"scripts/train_qpcr_random_forest.py" = ["E701", "E702"]
+"scripts/train_qpcr_svm.py" = ["E701", "E702"]
+"scripts/train_qpcr_xgboost_tuned.py" = ["E701", "E702"]

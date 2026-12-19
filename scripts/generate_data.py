@@ -5,7 +5,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from barekat_diagnostics.data.synthetic import generate_diagnostic_kit_data
+from parsel_diagnostics.data.synthetic import generate_diagnostic_kit_data
 
 
 def main() -> None:

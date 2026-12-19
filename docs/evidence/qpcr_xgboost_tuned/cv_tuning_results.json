@@ -1,0 +1,90 @@
+{
+  "classifier_candidates": [
+    {
+      "config": {
+        "n_estimators": 400,
+        "max_depth": 6,
+        "learning_rate": 0.05,
+        "min_child_weight": 2,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 2
+      },
+      "mean_roc_auc": 0.9994458389661801,
+      "mean_pr_auc": 0.9987503263852648,
+      "mean_balanced_accuracy": 0.9954422350645067
+    },
+    {
+      "config": {
+        "n_estimators": 600,
+        "max_depth": 4,
+        "learning_rate": 0.04,
+        "min_child_weight": 2,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_lambda": 3
+      },
+      "mean_roc_auc": 0.9994596598159046,
+      "mean_pr_auc": 0.9987853098043876,
+      "mean_balanced_accuracy": 0.9954814276959368
+    },
+    {
+      "config": {
+        "n_estimators": 500,
+        "max_depth": 5,
+        "learning_rate": 0.04,
+        "min_child_weight": 3,
+        "subsample": 0.8,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 3
+      },
+      "mean_roc_auc": 0.9994278447904158,
+      "mean_pr_auc": 0.9987954287547044,
+      "mean_balanced_accuracy": 0.9954374416307917
+    }
+  ],
+  "regressor_candidates": [
+    {
+      "config": {
+        "n_estimators": 500,
+        "max_depth": 5,
+        "learning_rate": 0.03,
+        "min_child_weight": 2,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 2
+      },
+      "mean_mae": 0.5867138504981995,
+      "mean_rmse": 0.8937354905497333,
+      "mean_r2": 0.9648768107096354
+    },
+    {
+      "config": {
+        "n_estimators": 700,
+        "max_depth": 4,
+        "learning_rate": 0.025,
+        "min_child_weight": 2,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85,
+        "reg_lambda": 3
+      },
+      "mean_mae": 0.5866619745890299,
+      "mean_rmse": 0.8916878580101809,
+      "mean_r2": 0.9650217294692993
+    },
+    {
+      "config": {
+        "n_estimators": 600,
+        "max_depth": 5,
+        "learning_rate": 0.025,
+        "min_child_weight": 3,
+        "subsample": 0.8,
+        "colsample_bytree": 0.9,
+        "reg_lambda": 3
+      },
+      "mean_mae": 0.5910849372545878,
+      "mean_rmse": 0.8990543800151723,
+      "mean_r2": 0.9644596378008524
+    }
+  ]
+}

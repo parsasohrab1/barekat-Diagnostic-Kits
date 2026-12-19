@@ -1,7 +1,7 @@
 """Tests for kit adapters."""
 
-from barekat_diagnostics.kits import get_kit_adapter
-from barekat_diagnostics.kits.base import KitType
+from parsel_diagnostics.kits import get_kit_adapter
+from parsel_diagnostics.kits.base import KitType
 
 
 def test_qpcr_extract_features():

@@ -4,13 +4,13 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from barekat_diagnostics.data.curves import DEVICES, LOTS, generate_curve_dataset, simulate_curve
-from barekat_diagnostics.ml.classifier import FeatureMismatchError, build_feature_row
-from barekat_diagnostics.ml.curve_model import CURVE_FEATURES, build_curve_model, curves_to_features
-from barekat_diagnostics.ml.registry import dataset_hash
-from barekat_diagnostics.pipeline.feature_extraction import UNDETERMINED_CT, analyze_curve
-from barekat_diagnostics.pipeline.runner import process_sample
-from barekat_diagnostics.schemas import SampleInput
+from parsel_diagnostics.data.curves import DEVICES, LOTS, generate_curve_dataset, simulate_curve
+from parsel_diagnostics.ml.classifier import FeatureMismatchError, build_feature_row
+from parsel_diagnostics.ml.curve_model import CURVE_FEATURES, build_curve_model, curves_to_features
+from parsel_diagnostics.ml.registry import dataset_hash
+from parsel_diagnostics.pipeline.feature_extraction import UNDETERMINED_CT, analyze_curve
+from parsel_diagnostics.pipeline.runner import process_sample
+from parsel_diagnostics.schemas import SampleInput
 
 
 def _flat_noisy(seed=0, level=0.05, noise=0.01):

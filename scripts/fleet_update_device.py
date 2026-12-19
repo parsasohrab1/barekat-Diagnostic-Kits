@@ -9,8 +9,8 @@ from pathlib import Path
 
 import urllib.request
 
-from barekat_diagnostics.core.config import get_settings
-from barekat_diagnostics.ml.onnx_export import benchmark_onnx
+from parsel_diagnostics.core.config import get_settings
+from parsel_diagnostics.ml.onnx_export import benchmark_onnx
 
 
 def main() -> None:

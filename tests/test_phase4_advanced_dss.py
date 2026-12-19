@@ -6,11 +6,11 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from barekat_diagnostics.core.database import Base
-from barekat_diagnostics.kits.base import QCFlag, QCResult, QCSeverity
-from barekat_diagnostics.pipeline.clinical_explain import build_clinical_explanation
-from barekat_diagnostics.pipeline.report import determine_recommendation
-from barekat_diagnostics.schemas import (
+from parsel_diagnostics.core.database import Base
+from parsel_diagnostics.kits.base import QCFlag, QCResult, QCSeverity
+from parsel_diagnostics.pipeline.clinical_explain import build_clinical_explanation
+from parsel_diagnostics.pipeline.report import determine_recommendation
+from parsel_diagnostics.schemas import (
   CaseAddAssayRequest,
   CaseCreate,
   ClinicalMetricsSchema,
@@ -20,25 +20,24 @@ from barekat_diagnostics.schemas import (
   MarkerPanelCreate,
   PanelAnalyzeRequest,
   QCFlagSchema,
-  SampleInput,
 )
-from barekat_diagnostics.services.case_service import CaseService, fuse_kit_results
-from barekat_diagnostics.services.hitl_service import HitlService
-from barekat_diagnostics.services.panel_service import PanelService
-from barekat_diagnostics.services.reassessment_service import (
+from parsel_diagnostics.services.case_service import CaseService, fuse_kit_results
+from parsel_diagnostics.services.hitl_service import HitlService
+from parsel_diagnostics.services.panel_service import PanelService
+from parsel_diagnostics.services.reassessment_service import (
   ReassessmentService,
   should_suggest_reassessment,
 )
-from barekat_diagnostics.models.sample import Diagnosis, Sample
+from parsel_diagnostics.models.sample import Diagnosis, Sample
 
 
 @pytest.fixture()
 def db_session():
   engine = create_engine("sqlite:///:memory:")
-  import barekat_diagnostics.models.audit  # noqa: F401
-  import barekat_diagnostics.models.clinical  # noqa: F401
-  import barekat_diagnostics.models.sample  # noqa: F401
-  import barekat_diagnostics.models.user  # noqa: F401
+  import parsel_diagnostics.models.audit  # noqa: F401
+  import parsel_diagnostics.models.clinical  # noqa: F401
+  import parsel_diagnostics.models.sample  # noqa: F401
+  import parsel_diagnostics.models.user  # noqa: F401
 
   Base.metadata.create_all(engine)
   Session = sessionmaker(bind=engine)

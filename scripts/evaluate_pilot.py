@@ -7,13 +7,12 @@ import argparse
 import json
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 from sklearn.model_selection import GroupKFold, StratifiedKFold, cross_val_predict
 
-from barekat_diagnostics.core.config import get_settings
-from barekat_diagnostics.ml.evaluation import _metric_with_ci
-from barekat_diagnostics.ml.features import build_model, prepare_features
+from parsel_diagnostics.core.config import get_settings
+from parsel_diagnostics.ml.evaluation import _metric_with_ci
+from parsel_diagnostics.ml.features import build_model, prepare_features
 
 
 def main() -> None:
